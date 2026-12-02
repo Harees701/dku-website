@@ -117,7 +117,7 @@ const BMW_M3: VehiclePage = {
     },
   ],
   seo: {
-    title: "BMW M3 Performance Exhaust Systems (E30–G80) | DKU Performance",
+    title: "BMW M3 Performance Exhaust Systems (E30–G80)",
     description:
       "Custom BMW M3 exhaust systems — sports cats, decats, cat-backs, valve-control systems & Z-pipes for the G80, F80, E92, E46 & E30. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -175,7 +175,7 @@ const BMW_M2: VehiclePage = {
     { src: "/images/products/bmw/bmw-m2-f87-lci-alpinewhite-z-pipe.webp", alt: "BMW M2 F87 in Alpine White with a DKU stainless cat-back" },
   ],
   seo: {
-    title: "BMW M2 Performance Exhaust Systems (F87–G87) | DKU Performance",
+    title: "BMW M2 Performance Exhaust Systems (F87–G87)",
     description:
       "Custom BMW M2 exhaust systems — sports cats, decats, cat-backs, valve-control systems & Z-pipes for the G87 & F87 (incl. Competition & CS). Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -232,7 +232,7 @@ const BMW_M4: VehiclePage = {
     { src: "/images/products/bmw/bmw-m4-competition-f82-alpinewhite-z-pipe.webp", alt: "BMW M4 Competition F82 in Alpine White with a DKU exhaust and satin-gold tips" },
   ],
   seo: {
-    title: "BMW M4 Performance Exhaust Systems (F82–G82) | DKU Performance",
+    title: "BMW M4 Performance Exhaust Systems (F82–G82)",
     description:
       "Custom BMW M4 exhaust systems — sports cats, decats, cat-backs, valve-control systems & Z-pipes for the G82, G83 & F82/F83 (incl. Competition & CS). Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -281,7 +281,7 @@ const PORSCHE_911: VehiclePage = {
     { src: `${POR}/dku-porsche-911-996-carrera4s-arcticsilver-xpipe-angled.webp`, alt: "Porsche 911 Carrera 4S 996 in Arctic Silver with a DKU X-pipe exhaust" },
   ],
   seo: {
-    title: "Porsche 911 Performance Exhaust Systems (996–992) | DKU Performance",
+    title: "Porsche 911 Performance Exhaust Systems (996–992)",
     description:
       "Custom Porsche 911 exhaust systems — sports cats, decats, race cat-backs, valve-control & X-pipes for the 992, 991 & 996 (Carrera, Turbo, GT3). Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -324,7 +324,7 @@ const PORSCHE_718_CAYMAN: VehiclePage = {
     { src: `${POR}/dku-porsche-718-cayman-guardsred-angled.webp`, alt: "Porsche 718 Cayman in Guards Red with a DKU exhaust system" },
   ],
   seo: {
-    title: "Porsche 718 Cayman Performance Exhaust Systems (982) | DKU Performance",
+    title: "Porsche 718 Cayman Performance Exhaust Systems (982)",
     description:
       "Custom Porsche 718 Cayman exhaust systems — sports cats, decats, cat-backs & valve-control for the 982 (2.0T, 2.5T, GTS 4.0, GT4, GT4 RS). Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -368,7 +368,7 @@ const PORSCHE_CAYMAN: VehiclePage = {
     { src: `${POR}/dku-porsche-cayman-s-987-basaltblack-sportscatback.webp`, alt: "Porsche Cayman S 987 in Basalt Black with a DKU sports cat-back exhaust" },
   ],
   seo: {
-    title: "Porsche Cayman Performance Exhaust Systems (987 & 981) | DKU Performance",
+    title: "Porsche Cayman Performance Exhaust Systems (987 & 981)",
     description:
       "Custom Porsche Cayman exhaust systems — sports cats, decats, cat-backs & valve-control for the 987 & 981 (Cayman, S, GTS, GT4). Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -412,7 +412,7 @@ const PORSCHE_BOXSTER: VehiclePage = {
     { src: `${POR}/dku-porsche-boxster-986-black-rearbox.webp`, alt: "Porsche Boxster 986 in black with a DKU sports rear box" },
   ],
   seo: {
-    title: "Porsche Boxster Performance Exhaust Systems (986–981) | DKU Performance",
+    title: "Porsche Boxster Performance Exhaust Systems (986–981)",
     description:
       "Custom Porsche Boxster exhaust systems — sports cats, decats, cat-backs & sports rear boxes for the 986, 987 & 981 (Boxster, S, GTS, Spyder). Hand-built stainless, supplied & fitted. Get a quote today.",
     keywords: [
@@ -455,7 +455,7 @@ const PORSCHE_MACAN: VehiclePage = {
     { src: `${POR}/dku-porsche-macan-gts-black-b.webp`, alt: "Porsche Macan GTS in black with a DKU valve-control exhaust" },
   ],
   seo: {
-    title: "Porsche Macan Performance Exhaust Systems (95B) | DKU Performance",
+    title: "Porsche Macan Performance Exhaust Systems (95B)",
     description:
       "Custom Porsche Macan exhaust systems — sports cats, cat-backs & valve-control for the 95B (Macan, S, GTS, Turbo). Hand-built stainless, supplied & fitted at Walsall & Cardiff. Get a quote today.",
     keywords: [
@@ -496,7 +496,7 @@ const LOTUS_EMIRA: VehiclePage = {
     { src: `${SUP}/dku-lotus-emira-2.0-i4-dkublue-nonres-catback.webp`, alt: "Lotus Emira 2.0 i4 in DKU Blue with a DKU non-resonated cat-back exhaust" },
   ],
   seo: {
-    title: "Lotus Emira Performance Exhaust Systems (V6 & i4) | DKU Performance",
+    title: "Lotus Emira Performance Exhaust Systems (V6 & i4)",
     description:
       "Custom Lotus Emira exhaust systems — non-resonated cat-backs, sports cats & valve-control for the supercharged V6 and AMG i4. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -536,7 +536,7 @@ const MCLAREN_720S: VehiclePage = {
     { src: `${SUP}/dku-mclaren-720s-stormgrey-chrome-topview.webp`, alt: "McLaren 720S in Storm Grey with a DKU exhaust and chrome tips" },
   ],
   seo: {
-    title: "McLaren 720S Performance Exhaust Systems | DKU Performance",
+    title: "McLaren 720S Performance Exhaust Systems",
     description:
       "Custom McLaren 720S exhaust systems — sports cats, cat-backs & titanium valve-control for the 720S & 765LT. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -576,7 +576,7 @@ const MCLAREN_570S: VehiclePage = {
     { src: `${SUP}/dku-mclaren-570s-onyxblack-titanium-topview.webp`, alt: "McLaren 570S in Onyx Black with a DKU titanium exhaust" },
   ],
   seo: {
-    title: "McLaren 570S Performance Exhaust Systems | DKU Performance",
+    title: "McLaren 570S Performance Exhaust Systems",
     description:
       "Custom McLaren 570S exhaust systems — sports cats, cat-backs & titanium for the 540C, 570S, 570GT & 600LT. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -617,7 +617,7 @@ const ASTON_VANTAGE: VehiclePage = {
     { src: `${SUP}/dku-astonmartin-vantage-matteblack-catback-valvecontrol-hd.webp`, alt: "Aston Martin Vantage in matte black with a DKU valve-control cat-back exhaust" },
   ],
   seo: {
-    title: "Aston Martin Vantage Performance Exhaust Systems | DKU Performance",
+    title: "Aston Martin Vantage Performance Exhaust Systems",
     description:
       "Custom Aston Martin Vantage exhaust systems — valve-control cat-backs, sports cats & decats for the AMG V8 and earlier V8/V12. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
@@ -690,7 +690,7 @@ const FERRARI_812_SUPERFAST: VehiclePage = {
     },
   ],
   seo: {
-    title: "Ferrari 812 Superfast Performance Exhaust Systems | DKU Performance",
+    title: "Ferrari 812 Superfast Performance Exhaust Systems",
     description:
       "Custom Ferrari 812 Superfast exhaust systems — cat-backs, valve-control, sports cats & decats for the 812 Superfast, GTS & Competizione. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
     keywords: [
