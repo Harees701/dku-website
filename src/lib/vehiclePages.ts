@@ -632,6 +632,81 @@ const ASTON_VANTAGE: VehiclePage = {
   },
 };
 
+const FERRARI_812_SUPERFAST: VehiclePage = {
+  make: "Ferrari",
+  model: "812 Superfast",
+  name: "Ferrari 812 Superfast",
+  spec: {
+    variant: "812 Superfast",
+    years: "2017–2024",
+    engine: "6.5L naturally-aspirated V12 (F140 GA)",
+    power: "800 PS (789 bhp)",
+    torque: "718 Nm (530 lb-ft)",
+    zeroToSixty: "2.9s",
+    drivetrain: "RWD",
+    summary:
+      "The 812 Superfast's 6.5-litre naturally-aspirated V12 is the most powerful series-production NA engine Ferrari has ever built — and from the factory, the exhaust doesn't do it justice. A DKU system unlocks the full V12 scream: a louder, harder, more visceral soundtrack with freer flow, hand-built in mandrel-bent stainless or titanium and finished to match a car that deserves nothing less.",
+  },
+  generations: [
+    {
+      code: "812 Competizione",
+      years: "2021–2023",
+      engine: "6.5L NA V12 (F140 HC)",
+      power: "830 PS",
+      note: "Track-focused · Competizione & Competizione A (targa)",
+    },
+    {
+      code: "812 GTS",
+      years: "2019–2024",
+      engine: "6.5L NA V12 (F140 GA)",
+      power: "800 PS",
+      note: "Retractable hardtop · same powertrain as Superfast",
+    },
+    {
+      code: "812 Superfast",
+      years: "2017–2024",
+      engine: "6.5L NA V12 (F140 GA)",
+      power: "800 PS",
+      note: "Successor to the F12 · RWD · 7-speed DCT",
+    },
+  ],
+  heroImage: `${SUP}/dku-ferrari-812-superfast-crimson-catback-hd.webp`,
+  gallery: [
+    {
+      src: `${SUP}/dku-ferrari-812-superfast-crimson-catback-hd.webp`,
+      alt: "Ferrari 812 Superfast in crimson with a DKU cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-ferrari-812-superfast-crimson-catback-valvecontrol-hd.webp`,
+      alt: "Ferrari 812 Superfast in crimson with a DKU valve-control cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-ferrari-812-superfast-matteblack-catback-hd.webp`,
+      alt: "Ferrari 812 Superfast in matte black with a DKU cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-ferrari-812-superfast-matteblack-catback-valvecontrol-hd.webp`,
+      alt: "Ferrari 812 Superfast in matte black with a DKU valve-control cat-back exhaust",
+    },
+  ],
+  seo: {
+    title: "Ferrari 812 Superfast Performance Exhaust Systems | DKU Performance",
+    description:
+      "Custom Ferrari 812 Superfast exhaust systems — cat-backs, valve-control, sports cats & decats for the 812 Superfast, GTS & Competizione. Hand-built stainless or titanium, supplied & fitted. Get a quote today.",
+    keywords: [
+      "Ferrari 812 exhaust",
+      "Ferrari 812 Superfast exhaust",
+      "812 Superfast cat-back",
+      "Ferrari 812 valve control exhaust",
+      "Ferrari 812 GTS exhaust",
+      "812 Competizione exhaust",
+      "Ferrari V12 exhaust",
+      "Ferrari 812 sports cat",
+      "DKU Performance",
+    ],
+  },
+};
+
 export const vehiclePages: VehiclePage[] = [
   BMW_M3,
   BMW_M2,
@@ -645,6 +720,7 @@ export const vehiclePages: VehiclePage[] = [
   MCLAREN_720S,
   MCLAREN_570S,
   ASTON_VANTAGE,
+  FERRARI_812_SUPERFAST,
 ];
 
 export function getVehiclePage(
