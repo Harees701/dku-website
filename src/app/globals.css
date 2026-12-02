@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- */
+/*  DKU Performance — design system                                  */
+/* ---------------------------------------------------------------- */
+
+:root {
+  --background: #ffffff;   /* light theme */
+  --foreground: #141417;   /* dark text */
+  --accent: #f30a0a;       /* DKU performance red */
+  --accent-hot: #d10000;
+  --surface: #f5f5f7;      /* light elevated card */
+  --surface-2: #ebebef;
+  --border: #e3e3e8;
+  --muted: #5c5c66;        /* grey body copy, readable on white */
+}
+
+/* Dark panel — opt-in deeper near-black island (footer, shop, mobile menu)
+   for depth against the charcoal base. */
+.panel-dark {
+  --background: #0a0a0c;
+  --foreground: #f5f5f5;
+  --surface: #141418;
+  --surface-2: #1b1b20;
+  --border: #26262c;
+  --muted: #8a8a90;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hot: var(--accent-hot);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-figtree);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Display / heading font — clean geometric sans, matching the live site */
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.italic-display {
+  font-family: var(--font-display), sans-serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Thin uppercase label */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-hot);
+}
+
+/* Reusable utility layers */
+@layer utilities {
+  .container-px {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-px {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #b9b9bf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .accent-glow {
+    box-shadow: 0 0 0 1px rgba(225, 6, 0, 0.35),
+      0 10px 40px -12px rgba(225, 6, 0, 0.55);
+  }
+
+  .carbon {
+    background-color: #0b0b0c;
+    background-image:
+      linear-gradient(27deg, #131313 5px, transparent 5px),
+      linear-gradient(207deg, #131313 5px, transparent 5px),
+      linear-gradient(27deg, #0e0e0e 5px, transparent 5px),
+      linear-gradient(207deg, #0e0e0e 5px, transparent 5px);
+    background-size: 10px 20px;
+    background-position: 0 0, 10px 10px, 10px 10px, 0 0;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* Animations */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #1a1a20; }
+::-webkit-scrollbar-thumb { background: #3a3a44; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.font-script {
+  font-family: var(--font-script), "Segoe Script", cursive;
+}

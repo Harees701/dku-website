@@ -1,0 +1,61 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export default function PageHero({
+  eyebrow,
+  title,
+  sub,
+  breadcrumb,
+  video,
+  poster,
+}: {
+  eyebrow?: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  breadcrumb?: string;
+  /** Path to a background video (e.g. "/video/drive.mp4") to render behind the hero. */
+  video?: string;
+  /** Fallback/poster image shown while the video loads. */
+  poster?: string;
+}) {
+  return (
+    <section className="relative overflow-hidden border-b border-black/10 bg-neutral-950 pt-36 pb-16 md:pt-44 md:pb-24">
+      {video && (
+        <>
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={poster}
+          >
+            <source src={video} type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/70" />
+          <div className="absolute inset-0 carbon opacity-20" />
+        </>
+      )}
+      <div className="absolute inset-0 grid-lines opacity-50" />
+      <div className="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
+      <div className="container-px relative mx-auto max-w-7xl">
+        <nav className="mb-6 flex items-center gap-2 text-xs uppercase tracking-wider text-muted">
+          <Link href="/" className="transition hover:text-white">
+            Home
+          </Link>
+          <span className="text-accent">/</span>
+          <span className="text-white/70">{breadcrumb}</span>
+        </nav>
+        {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+        <h1 className="font-display max-w-4xl text-5xl uppercase leading-[0.92] text-white sm:text-6xl md:text-7xl">
+          {title}
+        </h1>
+        {sub && (
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
+            {sub}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
