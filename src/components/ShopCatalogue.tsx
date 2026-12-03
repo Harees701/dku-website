@@ -287,7 +287,10 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
 
       {/* Right: results */}
       <div>
-        {headerSlot}
+        {/* Popular builds only show when no filter/search is active — once the
+            visitor starts narrowing down, get out of the way and show results. */}
+        {!(make || model || code || body || material || variant || years || type || q) &&
+          headerSlot}
         <p className="mb-6 text-sm text-muted">
           {loading
             ? "Loading catalogue…"
@@ -330,6 +333,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
             <div className="flex flex-1 flex-col p-5">
               <h3 className="font-display text-base uppercase leading-tight text-foreground">
                 {r[4]}
+                {r[8] === "Titanium" && (
+                  <span className="text-accent"> · Titanium</span>
+                )}
               </h3>
               <p className="mt-1 text-sm text-muted">
                 {r[1]}
