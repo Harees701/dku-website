@@ -123,7 +123,7 @@ export default function PopularBuilds({
             type="button"
             onClick={() => scrollByCard(-1)}
             aria-label="Previous"
-            className="absolute left-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent"
+            className="absolute left-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent sm:hidden"
           >
             <ArrowRight width={18} height={18} className="rotate-180" />
           </button>
@@ -131,7 +131,7 @@ export default function PopularBuilds({
             type="button"
             onClick={() => scrollByCard(1)}
             aria-label="Next"
-            className="absolute right-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent"
+            className="absolute right-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent sm:hidden"
           >
             <ArrowRight width={18} height={18} />
           </button>
@@ -141,7 +141,7 @@ export default function PopularBuilds({
         ref={scrollRef}
         className={
           carousel
-            ? "-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+            ? "-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
             : `grid grid-cols-1 gap-5 sm:grid-cols-2 ${
                 columns === 3 ? "lg:grid-cols-3" : ""
               }`
@@ -158,7 +158,7 @@ export default function PopularBuilds({
               key={b.car}
               href={href}
               className={`group flex flex-col overflow-hidden rounded-none border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-black/40 ${
-                carousel ? "w-[78%] shrink-0 snap-start sm:w-[320px]" : ""
+                carousel ? "w-[78%] shrink-0 snap-start sm:w-auto" : ""
               }`}
             >
               <div className="relative aspect-[4/3] overflow-hidden">
