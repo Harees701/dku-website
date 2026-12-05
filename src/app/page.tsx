@@ -43,18 +43,18 @@ export default function Home() {
           </h1>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9 sm:gap-4">
             <Button
-              href="/book"
+              href="/shop"
               arrow
               className="!bg-[#7a0c0c] hover:!bg-[#5e0909] !shadow-[#7a0c0c]/50 ring-2 ring-white/15"
             >
-              Book a consultation
+              Shop Exhaust Systems
             </Button>
             <Button
-              href="/shop"
+              href="/performance-exhausts-systems"
               variant="outline"
               className="border-white/50 !text-white hover:!bg-white hover:!text-background"
             >
-              Browse systems
+              Build a Custom Exhaust
             </Button>
           </div>
         </div>
