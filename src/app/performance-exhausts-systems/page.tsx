@@ -88,6 +88,7 @@ export default function Page() {
   return (
     <>
       <PageHero
+        compact
         video="/video/exhaust.mp4"
         poster="/images/ui/services-img-1.jpg"
         breadcrumb="Custom Build Systems"
@@ -102,7 +103,7 @@ export default function Page() {
 
       {/* Bespoke fabrication is quote-based, never a basket — a clear "from"
           price with Call + Enquire CTAs so customers know where to start. */}
-      <Section className="pt-14 md:pt-20">
+      <Section className="pt-6 md:pt-8">
         <div className="flex flex-col gap-6 rounded-none border border-accent/30 bg-gradient-to-br from-accent/10 to-surface p-8 sm:flex-row sm:items-center sm:justify-between md:p-10">
           <div>
             <span className="eyebrow">Bespoke fabrication</span>
