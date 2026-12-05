@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Cart, Play, Instagram, TikTok } from "./icons";
+import { Cart } from "./icons";
 import { isOffRoadFamily } from "@/lib/systemGroups";
 import { mediaFor } from "@/lib/soundClip";
+import MediaButtons from "./MediaButtons";
 
 // One "system" per car (e.g. Cat-Back System) collapsing what used to be many
 // separate product cards. Dropdowns pick material / valve / tip finish / fitting
@@ -139,45 +140,7 @@ export default function SystemCard({
           </p>
         )}
 
-        {media && (media.yt || media.ig || media.tt) && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {media.yt && (
-              <a
-                href={media.yt}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent transition hover:gap-2.5"
-              >
-                <Play width={15} height={15} /> Listen
-              </a>
-            )}
-            {media.ig && (
-              <a
-                href={media.ig}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                aria-label="Watch on Instagram"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-accent"
-              >
-                <Instagram width={15} height={15} /> Insta
-              </a>
-            )}
-            {media.tt && (
-              <a
-                href={media.tt}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                aria-label="Watch on TikTok"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-accent"
-              >
-                <TikTok width={14} height={14} /> TikTok
-              </a>
-            )}
-          </div>
-        )}
+        <MediaButtons media={media} carName={`${make} ${model}`} />
 
         <a
           href="#enquire"

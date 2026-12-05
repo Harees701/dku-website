@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, Section } from "@/components/ui";
-import { ArrowRight, Play, Instagram, TikTok } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
 import { mediaFor } from "@/lib/soundClip";
+import MediaButtons from "@/components/MediaButtons";
 import InquiryForm from "@/components/InquiryForm";
 import TipFinishHero from "@/components/TipFinishHero";
 import UpgradeRoutes from "@/components/UpgradeRoutes";
@@ -196,38 +197,7 @@ export default async function VehiclePage({
                 >
                   See upgrade routes ↓
                 </Button>
-                {media?.yt && (
-                  <a
-                    href={media.yt}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-accent transition hover:gap-3"
-                  >
-                    <Play width={18} height={18} /> Listen to this exhaust
-                  </a>
-                )}
-                {media?.ig && (
-                  <a
-                    href={media.ig}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Watch on Instagram"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 transition hover:text-accent"
-                  >
-                    <Instagram width={18} height={18} /> Instagram
-                  </a>
-                )}
-                {media?.tt && (
-                  <a
-                    href={media.tt}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Watch on TikTok"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 transition hover:text-accent"
-                  >
-                    <TikTok width={16} height={16} /> TikTok
-                  </a>
-                )}
+                <MediaButtons media={media} carName={v.name} hero />
               </div>
               {range && (
                 <p className="mt-6 text-sm text-white/50">
