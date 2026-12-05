@@ -6,6 +6,8 @@ import { Button, Section } from "@/components/ui";
 import { ArrowRight } from "@/components/icons";
 import { mediaFor } from "@/lib/soundClip";
 import MediaButtons from "@/components/MediaButtons";
+import { photosForCar, listenClipForCar } from "@/lib/media/verifiedMedia";
+import { VerifiedGallery, ListenToExhaust } from "@/components/VerifiedMedia";
 import InquiryForm from "@/components/InquiryForm";
 import TipFinishHero from "@/components/TipFinishHero";
 import UpgradeRoutes from "@/components/UpgradeRoutes";
@@ -97,6 +99,10 @@ export default async function VehiclePage({
   const v = getVehiclePage(make, model);
   if (!v) notFound();
   const media = mediaFor(v.make, v.model);
+  // Pipeline-verified media (only AUTO_APPROVED / human-approved items reach the
+  // manifest). Empty today → renders nothing; lights up as media is approved.
+  const verifiedPhotos = photosForCar(v.make, v.model, "shop");
+  const verifiedListen = listenClipForCar(v.make, v.model, "shop");
 
   const rows = rowsFor(v.make, v.model);
   const spot = spotlightRows(rows, v);
@@ -198,6 +204,7 @@ export default async function VehiclePage({
                   See upgrade routes ↓
                 </Button>
                 <MediaButtons media={media} carName={v.name} hero />
+                <ListenToExhaust item={verifiedListen} />
               </div>
               {range && (
                 <p className="mt-6 text-sm text-white/50">
@@ -320,6 +327,8 @@ export default async function VehiclePage({
             </div>
           ))}
         </div>
+        {/* Pipeline-verified customer builds (photos approved via /admin/media-review). */}
+        <VerifiedGallery photos={verifiedPhotos} heading={`Verified ${v.model} builds`} />
       </Section>
 
       {/* ---------- ROUTES EXPLAINED ---------- */}
