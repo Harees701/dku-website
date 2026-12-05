@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import ServicesCarousel from "@/components/ServicesCarousel";
 import PopularBuilds from "@/components/PopularBuilds";
+import HomeSearch from "@/components/HomeSearch";
 import NewsCarousel from "@/components/NewsCarousel";
 import HomeContact from "@/components/HomeContact";
 import Newsletter from "@/components/Newsletter";
@@ -197,16 +198,7 @@ export default function Home() {
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 20,000+ systems across 58 makes — find yours by make and model.
               </p>
-              <Link
-                href="/shop"
-                className="mt-4 flex items-center gap-3 rounded-full border border-border bg-background px-5 py-3 text-sm text-muted transition hover:border-accent hover:text-foreground"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-accent">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-                Search make or model…
-              </Link>
+              <HomeSearch />
               <div className="mt-4 flex flex-wrap gap-2">
                 {["BMW", "Porsche", "Ferrari", "McLaren", "Audi", "Mercedes"].map((m) => (
                   <Link

@@ -39,6 +39,7 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
     const m = searchParams.get("make");
     setMake(m && MAKES.includes(m) ? m : "");
     setModel(searchParams.get("model") ?? "");
+    setQ(searchParams.get("q") ?? "");
     setType(searchParams.get("type") ?? "");
     setCode(searchParams.get("code") ?? "");
     setBody(searchParams.get("body") ?? "");

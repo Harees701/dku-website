@@ -27,7 +27,7 @@ export default function Footer() {
             className="h-14 w-auto"
           />
           <Image
-            src="/images/ui/dku-logo.svg"
+            src="/images/ui/dku-logo-white.svg"
             alt="DKU Performance"
             width={341}
             height={25}

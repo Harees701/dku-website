@@ -72,7 +72,7 @@ export function loadCatalogueIndex(): CatalogueIndex {
       chassis: chassis || "",
       years: years || "",
       engine_size: deriveEngine(make, model, variant),
-      fuel_type: deriveFuel(`${model} ${variant}`),
+      fuel_type: deriveFuel(`${model} ${variant}`, make),
       shopHref: shopHref(make, model, variant),
       tokens,
     });
