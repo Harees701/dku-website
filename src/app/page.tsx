@@ -63,7 +63,7 @@ export default function Home() {
       {/* ---------------- TAGLINE BANNER (directly under the hero) ---------------- */}
       <section className="border-y border-neutral-500 bg-neutral-400 py-3 text-center sm:py-4">
         <p className="container-px font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-[#7a0c0c] sm:text-lg">
-          Est. 30+ Years · The Benchmark in Exhaust Engineering
+          Est. 2001 · The Benchmark in Exhaust Engineering
         </p>
       </section>
 

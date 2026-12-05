@@ -16,7 +16,7 @@ export default function TopBanner() {
     >
       <div className="container-px mx-auto flex max-w-7xl items-center justify-center gap-x-4 py-2 text-center text-[0.62rem] font-bold uppercase tracking-[0.14em] sm:justify-between sm:text-xs">
         <span className="hidden sm:inline">
-          Est. 30+ Years · The Benchmark in Exhaust Engineering
+          Est. 2001 · The Benchmark in Exhaust Engineering
         </span>
         <a
           href={locations[0].phoneHref}
