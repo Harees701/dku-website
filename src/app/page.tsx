@@ -60,8 +60,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------------- TAGLINE BANNER (directly under the hero) ---------------- */}
+      <section className="border-y border-neutral-500 bg-neutral-400 py-8 text-center sm:py-12">
+        <p className="container-px font-display text-xl font-extrabold uppercase leading-tight tracking-wide text-[#7a0c0c] sm:text-3xl">
+          Est. 30+ Years · The Benchmark in Exhaust Engineering
+        </p>
+      </section>
+
       {/* ------- TWO-WAY SPLIT — Buy Online vs Custom Build ------- */}
-      <section className="container-px mx-auto -mt-px max-w-7xl py-10 md:py-14">
+      <section className="container-px mx-auto max-w-7xl py-10 md:py-14">
         <div className="grid gap-5 md:grid-cols-2 md:gap-6">
           {/* Card 1 — Buy Online */}
           <div className="flex flex-col rounded-none border border-border bg-surface p-7 transition hover:border-accent/50 md:p-9">
@@ -107,13 +114,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* ---------------- TAGLINE BANNER ---------------- */}
-      <section className="border-y border-neutral-500 bg-neutral-400 py-8 text-center sm:py-12">
-        <p className="container-px font-display text-xl font-extrabold uppercase leading-tight tracking-wide text-[#7a0c0c] sm:text-3xl">
-          Est. 30+ Years · The Benchmark in Exhaust Engineering
-        </p>
       </section>
 
       {/* Social links under the hero — mobile only (header socials are hidden
