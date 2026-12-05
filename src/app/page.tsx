@@ -60,6 +60,55 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ------- TWO-WAY SPLIT — Buy Online vs Custom Build ------- */}
+      <section className="container-px mx-auto -mt-px max-w-7xl py-10 md:py-14">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
+          {/* Card 1 — Buy Online */}
+          <div className="flex flex-col rounded-none border border-border bg-surface p-7 transition hover:border-accent/50 md:p-9">
+            <span className="w-fit rounded-full bg-accent px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white">
+              Buy Online
+            </span>
+            <h2 className="font-display mt-4 text-2xl uppercase leading-tight text-foreground sm:text-3xl">
+              Buy Online — 20,000+ Direct-Fit Systems
+            </h2>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted sm:text-base">
+              Search by your car&apos;s make and model to order precision-engineered
+              exhaust systems, downpipes, and components with fast UK &amp; worldwide
+              shipping.
+            </p>
+            <div className="mt-6">
+              <Button href="/shop" arrow>
+                Shop by Car
+              </Button>
+            </div>
+          </div>
+
+          {/* Card 2 — Build a Custom Exhaust */}
+          <div className="flex flex-col rounded-none border border-border bg-surface p-7 transition hover:border-accent/50 md:p-9">
+            <span className="w-fit rounded-full bg-[#7a0c0c] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white">
+              Custom Build
+            </span>
+            <h2 className="font-display mt-4 text-2xl uppercase leading-tight text-foreground sm:text-3xl">
+              Build a Custom Exhaust — Hand-Fabricated In-House
+            </h2>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted sm:text-base">
+              Book your vehicle into our Walsall or Cardiff workshops for a one-off
+              stainless steel or titanium system tailored to your exact sound, valve
+              setup, and tailpipe style.
+            </p>
+            <div className="mt-6">
+              <Button
+                href="/performance-exhausts-systems"
+                variant="outline"
+                arrow
+              >
+                Get a Custom Quote
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---------------- TAGLINE BANNER ---------------- */}
       <section className="border-y border-neutral-500 bg-neutral-400 py-8 text-center sm:py-12">
         <p className="container-px font-display text-xl font-extrabold uppercase leading-tight tracking-wide text-[#7a0c0c] sm:text-3xl">

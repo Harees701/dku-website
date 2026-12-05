@@ -142,8 +142,14 @@ export default function PopularBuilds({
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-white">
-                  Popular
+                {/* Tells the shopper what "View options" leads to: an off-the-
+                    shelf order (Buy Online) or a bespoke workshop build. */}
+                <span
+                  className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-white ${
+                    variant === "custom" ? "bg-[#7a0c0c]" : "bg-accent"
+                  }`}
+                >
+                  {variant === "custom" ? "Custom Build" : "Buy Online"}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-5">

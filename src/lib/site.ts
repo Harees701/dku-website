@@ -59,9 +59,10 @@ export type NavItem = { label: string; href?: string; children?: NavItem[] };
 // Slide-out menu. ECU / DPF / Dashcams are grouped under an expandable
 // "Services" item so the exhaust/case-study pages lead.
 export const primaryNav: NavItem[] = [
-  { label: "Book a Consultation", href: "/book" },
-  { label: "Shop", href: "/shop" },
-  { label: "Build Your Exhaust", href: "/performance-exhausts-systems" },
+  // Priority order (left side of the menu): Buy Online · Build a Custom Exhaust ·
+  // Case Studies · Services · Book a Consultation — then the rest.
+  { label: "Buy Online", href: "/shop" },
+  { label: "Build a Custom Exhaust", href: "/performance-exhausts-systems" },
   { label: "Case Studies", href: "/case-studies" },
   {
     label: "Services",
@@ -73,6 +74,7 @@ export const primaryNav: NavItem[] = [
       { label: "Finance", href: "/finance" },
     ],
   },
+  { label: "Book a Consultation", href: "/book" },
   { label: "Accessories", href: "/toys-accessories" },
   { label: "News", href: "/news" },
   { label: "Locations", href: "/locations" },
@@ -88,7 +90,7 @@ export const footerQuickLinks: NavItem[] = [
   { label: "Shop", href: "/shop" },
   { label: "Toys & Accessories", href: "/toys-accessories" },
   { label: "Locations", href: "/locations" },
-  { label: "Build Your Exhaust", href: "/performance-exhausts-systems" },
+  { label: "Build a Custom Exhaust", href: "/performance-exhausts-systems" },
   { label: "Finance", href: "/finance" },
 ];
 
