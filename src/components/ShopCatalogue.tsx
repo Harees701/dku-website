@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import makesModels from "@/data/makesModels.json";
 import { vehicleImage, exhaustWhiteImage } from "@/lib/vehicleImage";
+import { isHiddenRow } from "@/lib/catalogueFilters";
 import { Cart, ChevronDown } from "./icons";
 
 // catalogue row: [make, model, variant, years, product, price, bodyType, modelCode, material]
@@ -127,6 +128,7 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
   const filtered = useMemo(() => {
     const ql = q.trim().toLowerCase();
     return rows.filter((r) => {
+      if (isHiddenRow(r)) return false;
       if (make && r[0] !== make) return false;
       if (model && r[1] !== model) return false;
       if (code && r[7] !== code) return false;

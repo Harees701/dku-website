@@ -7,8 +7,9 @@ import ExhaustFinderMini from "@/components/ExhaustFinderMini";
 import { popularBuilds } from "@/lib/popularBuilds";
 import InquiryForm from "@/components/InquiryForm";
 import { Button, Section } from "@/components/ui";
-import { Check } from "@/components/icons";
+import { Check, Phone } from "@/components/icons";
 import { pageMeta } from "@/lib/meta";
+import { locations } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Custom Build Systems — Performance Exhausts",
@@ -100,9 +101,40 @@ export default function Page() {
         sub="Custom stainless steel exhaust systems, built specifically for your vehicle to free up airflow and unlock the power your engine was always capable of producing."
       />
 
+      {/* Bespoke fabrication is quote-based, never a basket — a clear "from"
+          price with Call + Enquire CTAs so customers know where to start. */}
+      <Section className="pt-14 md:pt-20">
+        <div className="flex flex-col gap-6 rounded-none border border-accent/30 bg-gradient-to-br from-accent/10 to-surface p-8 sm:flex-row sm:items-center sm:justify-between md:p-10">
+          <div>
+            <span className="eyebrow">Bespoke fabrication</span>
+            <p className="mt-2 font-display text-3xl uppercase leading-tight text-foreground sm:text-4xl">
+              Custom builds from{" "}
+              <span className="text-accent">£450</span>
+            </p>
+            <p className="mt-2 max-w-xl text-sm text-muted">
+              Every custom system is quoted to your exact car — tell us what you
+              drive and what you&apos;re after, and we&apos;ll come straight back
+              with a price. No two builds are the same, so we quote, we don&apos;t
+              checkout.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+            <Button href="#enquire" arrow>
+              Enquire now
+            </Button>
+            <a
+              href={locations[0].phoneHref}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold uppercase tracking-wider text-foreground transition hover:border-accent hover:text-accent"
+            >
+              <Phone width={16} height={16} /> Call {locations[0].phone}
+            </a>
+          </div>
+        </div>
+      </Section>
+
       {/* Featured & popular builds — exhaust finder on the left, a set of 6
           custom builds on the right (2-up), each opening the Inquire Now form. */}
-      <Section className="pt-14 md:pt-20">
+      <Section className="pt-10 md:pt-14">
         <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-8">
           {/* Left: exhaust finder */}
           <aside className="mb-8 lg:mb-0">

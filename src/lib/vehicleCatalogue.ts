@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { exhaustRoutes, type ExhaustRoute } from "./exhaustRoutes";
+import { isHiddenRow } from "./catalogueFilters";
 
 // [make, model, variant, years, product, price, bodyType, modelCode, material]
 export type Row = [string, string, string, string, string, number, string, string, string];
@@ -23,7 +24,7 @@ export function rowsFor(make: string, model: string): Row[] {
   const m = make.toLowerCase();
   const mo = model.toLowerCase();
   return allRows().filter(
-    (r) => r[0].toLowerCase() === m && r[1].toLowerCase() === mo
+    (r) => r[0].toLowerCase() === m && r[1].toLowerCase() === mo && !isHiddenRow(r)
   );
 }
 
