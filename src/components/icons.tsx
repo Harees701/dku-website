@@ -85,6 +85,13 @@ export const Cart = (p: I) => (
   </svg>
 );
 
+export const Play = (p: I) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M10 8.5v7l6-3.5-6-3.5Z" />
+  </svg>
+);
+
 export const User = (p: I) => (
   <svg {...base(p)}>
     <circle cx="12" cy="8" r="4" />

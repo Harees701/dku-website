@@ -101,9 +101,10 @@ export default function AboutPage() {
               service every step of the way.
             </p>
             <p className="mt-5 leading-relaxed text-muted">
-              We take pride in designing and custom-building bespoke exhaust
-              systems, tailored to each customer&apos;s individual needs and
-              crafted to the highest standard.
+              Whether you want a precision-engineered direct-fit system shipped to
+              your door, or a one-off custom exhaust hand-built on your car at our
+              Walsall or Cardiff workshops, we take pride in delivering it tailored
+              to your exact needs and crafted to the highest standard.
             </p>
             <div className="mt-8">
               <Button href="/contact">Get in Touch</Button>

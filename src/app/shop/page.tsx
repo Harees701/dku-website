@@ -48,8 +48,8 @@ export default function ShopPage() {
               <PopularBuilds
                 heading="Most Popular"
                 sub="Our best-known builds — tap any to jump straight to the options and pricing for that car."
-                limit={6}
-                columns={2}
+                limit={9}
+                carousel
               />
             }
           />

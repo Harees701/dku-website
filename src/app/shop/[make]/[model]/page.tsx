@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, Section } from "@/components/ui";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, Play } from "@/components/icons";
+import { soundClipFor } from "@/lib/soundClip";
 import InquiryForm from "@/components/InquiryForm";
 import TipFinishHero from "@/components/TipFinishHero";
 import UpgradeRoutes from "@/components/UpgradeRoutes";
@@ -94,6 +95,7 @@ export default async function VehiclePage({
   const { make, model } = await params;
   const v = getVehiclePage(make, model);
   if (!v) notFound();
+  const sound = soundClipFor(v.make, v.model);
 
   const rows = rowsFor(v.make, v.model);
   const spot = spotlightRows(rows, v);
@@ -194,6 +196,16 @@ export default async function VehiclePage({
                 >
                   See upgrade routes ↓
                 </Button>
+                {sound && (
+                  <a
+                    href={sound}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-accent transition hover:gap-3"
+                  >
+                    <Play width={18} height={18} /> Listen to this exhaust
+                  </a>
+                )}
               </div>
               {range && (
                 <p className="mt-6 text-sm text-white/50">

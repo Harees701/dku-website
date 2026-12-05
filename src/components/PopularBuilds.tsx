@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { popularBuilds, type PopularBuild } from "@/lib/popularBuilds";
-import { ArrowRight } from "./icons";
+import { soundClipFor } from "@/lib/soundClip";
+import { ArrowRight, Play } from "./icons";
 
 // The cars DKU is known for, shown prominently so visitors see familiar,
 // desirable builds the moment they land. Two modes:
@@ -90,6 +91,11 @@ export default function PopularBuilds({
     };
   }, [carousel]);
 
+  const scrollByCard = (dir: number) => {
+    const el = scrollRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
   return (
     <section className="mb-10">
       <div className="mb-6 flex items-end justify-between gap-4">
@@ -110,6 +116,27 @@ export default function PopularBuilds({
         )}
       </div>
 
+      <div className="relative">
+      {carousel && (
+        <>
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            aria-label="Previous"
+            className="absolute left-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent"
+          >
+            <ArrowRight width={18} height={18} className="rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            aria-label="Next"
+            className="absolute right-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent"
+          >
+            <ArrowRight width={18} height={18} />
+          </button>
+        </>
+      )}
       <div
         ref={scrollRef}
         className={
@@ -151,6 +178,20 @@ export default function PopularBuilds({
                 >
                   {variant === "custom" ? "Custom Build" : "Buy Online"}
                 </span>
+                {soundClipFor(b.make, b.model) && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      window.open(soundClipFor(b.make, b.model), "_blank", "noopener");
+                    }}
+                    aria-label={`Listen to the ${b.car} exhaust`}
+                    className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-white transition hover:bg-accent"
+                  >
+                    <Play width={13} height={13} /> Listen
+                  </button>
+                )}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-accent">
@@ -167,6 +208,7 @@ export default function PopularBuilds({
             </Link>
           );
         })}
+      </div>
       </div>
     </section>
   );

@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Cart } from "./icons";
+import { Cart, Play } from "./icons";
 import { isOffRoadFamily } from "@/lib/systemGroups";
+import { soundClipFor } from "@/lib/soundClip";
 
 // One "system" per car (e.g. Cat-Back System) collapsing what used to be many
 // separate product cards. Dropdowns pick material / valve / tip finish / fitting
@@ -52,6 +53,7 @@ export default function SystemCard({
     () => [...new Set(variants.map((v) => v.material))].sort((a) => (a === "Stainless Steel" ? -1 : 1)),
     [variants]
   );
+  const sound = soundClipFor(make, model);
 
   const [material, setMaterial] = useState(materials[0]);
   const [valve, setValve] = useState<"fixed" | "valve">("fixed");
@@ -135,6 +137,18 @@ export default function SystemCard({
           <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-wider text-amber-500">
             Track / off-road use only · not UK road-legal
           </p>
+        )}
+
+        {sound && (
+          <a
+            href={sound}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent transition hover:gap-2.5"
+          >
+            <Play width={15} height={15} /> Listen to this exhaust
+          </a>
         )}
 
         <a

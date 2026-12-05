@@ -51,8 +51,8 @@ export default function Home() {
             </Button>
             <Button
               href="/performance-exhausts-systems"
-              variant="outline"
-              className="border-white/50 !text-white hover:!bg-white hover:!text-background"
+              arrow
+              className="!bg-[#7a0c0c] hover:!bg-[#5e0909] !shadow-[#7a0c0c]/50 ring-2 ring-white/15"
             >
               Build a Custom Exhaust
             </Button>
@@ -61,14 +61,14 @@ export default function Home() {
       </section>
 
       {/* ---------------- TAGLINE BANNER (directly under the hero) ---------------- */}
-      <section className="border-y border-neutral-500 bg-neutral-400 py-8 text-center sm:py-12">
-        <p className="container-px font-display text-xl font-extrabold uppercase leading-tight tracking-wide text-[#7a0c0c] sm:text-3xl">
+      <section className="border-y border-neutral-500 bg-neutral-400 py-3 text-center sm:py-4">
+        <p className="container-px font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-[#7a0c0c] sm:text-lg">
           Est. 30+ Years · The Benchmark in Exhaust Engineering
         </p>
       </section>
 
       {/* ------- TWO-WAY SPLIT — Buy Online vs Custom Build ------- */}
-      <section className="container-px mx-auto max-w-7xl py-10 md:py-14">
+      <section className="container-px mx-auto max-w-7xl pt-8 pb-2 md:pt-10 md:pb-4">
         <div className="grid gap-5 md:grid-cols-2 md:gap-6">
           {/* Card 1 — Buy Online */}
           <div className="flex flex-col rounded-none border border-border bg-surface p-7 transition hover:border-accent/50 md:p-9">
@@ -123,7 +123,7 @@ export default function Home() {
       </section>
 
       {/* ---------------- INTRO ---------------- */}
-      <section className="bg-background pt-16 text-center md:pt-24">
+      <section className="bg-background pt-10 text-center md:pt-12">
         <div className="container-px mx-auto max-w-3xl">
           <span className="eyebrow">Bespoke · Hand-built in Walsall &amp; Cardiff</span>
           <h2 className="font-display mt-3 text-3xl leading-tight text-foreground sm:text-4xl md:text-[2.75rem]">

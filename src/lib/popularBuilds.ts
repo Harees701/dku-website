@@ -153,8 +153,9 @@ export const popularBuilds: PopularBuild[] = [
   },
   {
     car: "McLaren 720S",
+    // (orange angled cat-back shot — not the top-view)
     tag: "4.0 V8 TT · Cat-Back",
-    image: `${SUP}/dku-mclaren-720s-papayaspark-titanium-topview.webp`,
+    image: `${SUP}/dku-mclaren-720s-papayaorange-catback.webp`,
     make: "McLaren",
     model: "720S",
   },
@@ -211,7 +212,7 @@ export const popularBuilds: PopularBuild[] = [
   {
     car: "McLaren 570S",
     tag: "3.8 V8 TT · Sports Cat-Back",
-    image: `${SUP}/dku-mclaren-570s-venturaorange-chrome-topview.webp`,
+    image: `${SUP}/dku-mclaren-570s-venturaorange-sportscatback.webp`,
     make: "McLaren",
     model: "570S",
   },
