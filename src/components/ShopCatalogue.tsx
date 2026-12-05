@@ -7,7 +7,7 @@ import { vehicleImage } from "@/lib/vehicleImage";
 import { isHiddenRow } from "@/lib/catalogueFilters";
 import { ChevronDown } from "./icons";
 import SystemCard from "./SystemCard";
-import { groupRows, type CatRow } from "@/lib/systemGroups";
+import { groupRows, familyOf, type CatRow } from "@/lib/systemGroups";
 
 type Row = CatRow;
 
@@ -112,7 +112,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
     return [...set].sort();
   }, [rows, make, model, variant]);
 
-  // Products/systems derived from the sheet for the current selection.
+  // System families for the current selection — the compliant display labels
+  // (Motorsport Downpipe, OPF/GPF Bore Pipe …), never the raw "DELETE"/"DECAT"
+  // catalogue strings.
   const systemOptions = useMemo(() => {
     const set = new Set<string>();
     for (const r of rows) {
@@ -120,7 +122,8 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
       if (model && r[1] !== model) continue;
       if (variant && r[2] !== variant) continue;
       if (years && r[3] !== years) continue;
-      if (r[4]) set.add(r[4]);
+      if (isHiddenRow(r)) continue;
+      if (r[4]) set.add(familyOf(r[4]));
     }
     return [...set].sort();
   }, [rows, make, model, variant, years]);
@@ -136,9 +139,10 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
       if (material && r[8] !== material) return false;
       if (variant && r[2] !== variant) return false;
       if (years && r[3] !== years) return false;
-      if (type && r[4] !== type) return false;
+      if (type && familyOf(r[4]) !== type) return false;
       if (ql) {
-        const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]} ${r[6]} ${r[7]} ${r[8]}`.toLowerCase();
+        // Search on the compliant family label, not the raw "DELETE/DECAT" string.
+        const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${familyOf(r[4])} ${r[6]} ${r[7]} ${r[8]}`.toLowerCase();
         if (!hay.includes(ql)) return false;
       }
       return true;
@@ -174,6 +178,17 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
             />
           </button>
           <div className={`space-y-3 lg:block ${filtersOpen ? "block" : "hidden"}`}>
+        <label className="block">
+          <span className="mb-1.5 block text-xs uppercase tracking-wider text-muted">
+            Search
+          </span>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="e.g. M140i, valve, titanium"
+            className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none ring-accent/40 transition focus:ring-2"
+          />
+        </label>
         <Select
           label="Make"
           value={make}
@@ -255,17 +270,6 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
           options={systemOptions}
           placeholder="All products"
         />
-        <label className="block">
-          <span className="mb-1.5 block text-xs uppercase tracking-wider text-muted">
-            Search
-          </span>
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="e.g. M140i, valve, titanium"
-            className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none ring-accent/40 transition focus:ring-2"
-          />
-        </label>
 
           {(make || model || code || body || material || variant || years || type || q) && (
             <button
