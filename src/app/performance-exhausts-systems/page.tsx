@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/meta";
 import { locations } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Custom Build Systems — Performance Exhausts",
+  title: "Custom Build Your Exhaust — Performance Exhausts",
   description:
     "Custom stainless steel performance exhaust systems fabricated in-house at DKU Performance — reduced backpressure, more power, a deeper note and a lifetime guarantee on every build. Browse our work by make and model.",
   keywords: [
@@ -91,11 +91,11 @@ export default function Page() {
         compact
         video="/video/exhaust.mp4"
         poster="/images/ui/services-img-1.jpg"
-        breadcrumb="Custom Build Systems"
+        breadcrumb="Build Your Exhaust"
         eyebrow="Our Services"
         title={
           <>
-            Custom <span className="text-accent">Build</span> Systems
+            Custom Build Your <span className="text-accent">Exhaust</span>
           </>
         }
         sub="Custom stainless steel exhaust systems, built specifically for your vehicle to free up airflow and unlock the power your engine was always capable of producing."

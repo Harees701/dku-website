@@ -61,7 +61,7 @@ export type NavItem = { label: string; href?: string; children?: NavItem[] };
 export const primaryNav: NavItem[] = [
   { label: "Book a Consultation", href: "/book" },
   { label: "Shop", href: "/shop" },
-  { label: "Custom Build Systems", href: "/performance-exhausts-systems" },
+  { label: "Build Your Exhaust", href: "/performance-exhausts-systems" },
   { label: "Case Studies", href: "/case-studies" },
   {
     label: "Services",
@@ -88,7 +88,7 @@ export const footerQuickLinks: NavItem[] = [
   { label: "Shop", href: "/shop" },
   { label: "Toys & Accessories", href: "/toys-accessories" },
   { label: "Locations", href: "/locations" },
-  { label: "Custom Build Systems", href: "/performance-exhausts-systems" },
+  { label: "Build Your Exhaust", href: "/performance-exhausts-systems" },
   { label: "Finance", href: "/finance" },
 ];
 
@@ -107,8 +107,8 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "exhaust-systems",
-    title: "Custom Build Systems",
-    cardTitle: "CUSTOM BUILD SYSTEMS",
+    title: "Build Your Exhaust",
+    cardTitle: "BUILD YOUR EXHAUST",
     short: "Bespoke stainless & titanium systems",
     blurb:
       "Hand-built, mandrel-bent exhaust systems in T304 stainless or titanium — designed around your car for the perfect note, flow and fit.",

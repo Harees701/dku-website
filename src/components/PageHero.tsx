@@ -25,7 +25,7 @@ export default function PageHero({
   return (
     <section
       className={`relative overflow-hidden border-b border-black/10 bg-neutral-950 ${
-        compact ? "pt-28 pb-8 md:pt-32 md:pb-10" : "pt-36 pb-16 md:pt-44 md:pb-24"
+        compact ? "pt-24 pb-6 md:pt-28 md:pb-8" : "pt-28 pb-10 md:pt-32 md:pb-14"
       }`}
     >
       {video && (
@@ -57,7 +57,7 @@ export default function PageHero({
         {eyebrow && <p className={`eyebrow ${compact ? "mb-3" : "mb-4"}`}>{eyebrow}</p>}
         <h1
           className={`font-display max-w-4xl uppercase leading-[0.92] text-white ${
-            compact ? "text-4xl sm:text-5xl md:text-6xl" : "text-5xl sm:text-6xl md:text-7xl"
+            compact ? "text-3xl sm:text-4xl md:text-5xl" : "text-4xl sm:text-5xl md:text-6xl"
           }`}
         >
           {title}
