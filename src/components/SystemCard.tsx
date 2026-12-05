@@ -37,7 +37,7 @@ export default function SystemCard({
   hasTips,
   hasValveOption,
   fittedOnly = false,
-  enquireHref = "/contact",
+  enquireHref = "#enquire",
 }: {
   family: string;
   make: string;

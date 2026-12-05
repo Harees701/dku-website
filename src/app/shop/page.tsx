@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import { Section } from "@/components/ui";
 import ShopCatalogue from "@/components/ShopCatalogue";
 import PopularBuilds from "@/components/PopularBuilds";
+import InquiryForm from "@/components/InquiryForm";
 import PageNews from "@/components/PageNews";
 import Newsletter from "@/components/Newsletter";
 import { pageMeta } from "@/lib/meta";
@@ -54,6 +55,16 @@ export default function ShopPage() {
             }
           />
         </Suspense>
+      </Section>
+
+      {/* Enquiry form — where the card "Enquire" buttons (#enquire) land, with
+          email / WhatsApp send options. */}
+      <Section className="pb-16 md:pb-24">
+        <InquiryForm
+          service="Exhaust System"
+          heading="Enquire — Get Your Quote"
+          sub="Send us your car and the system you're after and we'll come straight back with a price — by email or WhatsApp, whichever's quickest."
+        />
       </Section>
 
       <PageNews />
