@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Cart, Play } from "./icons";
+import { Cart, Play, Instagram, TikTok } from "./icons";
 import { isOffRoadFamily } from "@/lib/systemGroups";
-import { soundClipFor } from "@/lib/soundClip";
+import { mediaFor } from "@/lib/soundClip";
 
 // One "system" per car (e.g. Cat-Back System) collapsing what used to be many
 // separate product cards. Dropdowns pick material / valve / tip finish / fitting
@@ -53,7 +53,7 @@ export default function SystemCard({
     () => [...new Set(variants.map((v) => v.material))].sort((a) => (a === "Stainless Steel" ? -1 : 1)),
     [variants]
   );
-  const sound = soundClipFor(make, model);
+  const media = mediaFor(make, model);
 
   const [material, setMaterial] = useState(materials[0]);
   const [valve, setValve] = useState<"fixed" | "valve">("fixed");
@@ -139,16 +139,44 @@ export default function SystemCard({
           </p>
         )}
 
-        {sound && (
-          <a
-            href={sound}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent transition hover:gap-2.5"
-          >
-            <Play width={15} height={15} /> Listen to this exhaust
-          </a>
+        {media && (media.yt || media.ig || media.tt) && (
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {media.yt && (
+              <a
+                href={media.yt}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent transition hover:gap-2.5"
+              >
+                <Play width={15} height={15} /> Listen
+              </a>
+            )}
+            {media.ig && (
+              <a
+                href={media.ig}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label="Watch on Instagram"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-accent"
+              >
+                <Instagram width={15} height={15} /> Insta
+              </a>
+            )}
+            {media.tt && (
+              <a
+                href={media.tt}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label="Watch on TikTok"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-accent"
+              >
+                <TikTok width={14} height={14} /> TikTok
+              </a>
+            )}
+          </div>
         )}
 
         <a

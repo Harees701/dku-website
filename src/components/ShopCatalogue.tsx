@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import makesModels from "@/data/makesModels.json";
 import { vehicleImage } from "@/lib/vehicleImage";
@@ -156,6 +156,13 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
 
   const shown = groups.slice(0, limit);
 
+  // Mobile: results are a left/right swipe carousel; sm+ is a grid.
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const scrollResults = (dir: number) => {
+    const el = resultsRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
   return (
     <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
       {/* Left sidebar: filters */}
@@ -308,22 +315,46 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
               }`}
         </p>
 
-        {/* Grid — one card per car + system family, with option dropdowns */}
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {shown.map((g) => (
-            <SystemCard
-              key={g.key}
-              family={g.family}
-              make={g.make}
-              model={g.model}
-              variant={g.variant}
-              years={g.years}
-              image={vehicleImage(g.make, g.product, g.model, g.variant)}
-              variants={g.variants}
-              hasTips={g.hasTips}
-              hasValveOption={g.hasValveOption}
-            />
-          ))}
+        {/* Results — swipe carousel on mobile, grid on sm+. One card per car +
+            system family, with option dropdowns. */}
+        <div className="relative">
+          {/* Mobile-only prev/next arrows */}
+          <button
+            type="button"
+            onClick={() => scrollResults(-1)}
+            aria-label="Previous"
+            className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent sm:hidden"
+          >
+            <ChevronDown width={18} height={18} className="rotate-90" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollResults(1)}
+            aria-label="Next"
+            className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent sm:hidden"
+          >
+            <ChevronDown width={18} height={18} className="-rotate-90" />
+          </button>
+          <div
+            ref={resultsRef}
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 xl:grid-cols-3"
+          >
+            {shown.map((g) => (
+              <div key={g.key} className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink">
+                <SystemCard
+                  family={g.family}
+                  make={g.make}
+                  model={g.model}
+                  variant={g.variant}
+                  years={g.years}
+                  image={vehicleImage(g.make, g.product, g.model, g.variant)}
+                  variants={g.variants}
+                  hasTips={g.hasTips}
+                  hasValveOption={g.hasValveOption}
+                />
+              </div>
+            ))}
+          </div>
         </div>
 
         {shown.length < groups.length && (
