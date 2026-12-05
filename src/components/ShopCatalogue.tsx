@@ -30,6 +30,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
   const [limit, setLimit] = useState(PAGE);
   // Open by default on mobile (user can collapse it); always expanded on desktop.
   const [filtersOpen, setFiltersOpen] = useState(true);
+  // Advanced filters live under an "Extras" expander on mobile so the results
+  // stay visible without scrolling past the whole panel (always shown on desktop).
+  const [extrasOpen, setExtrasOpen] = useState(false);
 
   // Allow deep links like /shop?make=BMW&model=M140i (used by the finder and the
   // popular-builds cards). Reacts to search-param changes so same-page navigation
@@ -154,6 +157,11 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
   const groups = useMemo(() => groupRows(filtered), [filtered]);
 
   useEffect(() => setLimit(PAGE), [make, model, code, body, material, variant, years, type, q]);
+  // If an advanced filter is active (e.g. via a deep link), reveal Extras so it
+  // isn't hidden on mobile.
+  useEffect(() => {
+    if (code || body || material || variant || years) setExtrasOpen(true);
+  }, [code, body, material, variant, years]);
 
   const shown = groups.slice(0, limit);
 
@@ -230,54 +238,73 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
           disabled={!make}
         />
         <Select
-          label="Model Code"
-          value={code}
-          onChange={setCode}
-          options={codeOptions}
-          placeholder={make ? "All model codes" : "Select a make first"}
-          disabled={!make}
-        />
-        <Select
-          label="Body Type"
-          value={body}
-          onChange={setBody}
-          options={bodyOptions}
-          placeholder={make ? "All body types" : "Select a make first"}
-          disabled={!make}
-        />
-        <Select
-          label="Material"
-          value={material}
-          onChange={setMaterial}
-          options={materialOptions}
-          placeholder="All materials"
-        />
-        <Select
-          label="Variant"
-          value={variant}
-          onChange={(v) => {
-            setVariant(v);
-            setYears("");
-          }}
-          options={variantOptions}
-          placeholder={make ? "All variants" : "Select a make first"}
-          disabled={!make}
-        />
-        <Select
-          label="Year"
-          value={years}
-          onChange={setYears}
-          options={yearsOptions}
-          placeholder={make ? "All years" : "Select a make first"}
-          disabled={!make}
-        />
-        <Select
           label="Product"
           value={type}
           onChange={setType}
           options={systemOptions}
           placeholder="All products"
         />
+
+        {/* Advanced filters — tucked into "Extras" on mobile so the results are
+            visible without scrolling past the whole panel; always shown on
+            desktop where the sidebar has room. */}
+        <button
+          type="button"
+          onClick={() => setExtrasOpen((o) => !o)}
+          aria-expanded={extrasOpen}
+          className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted transition hover:border-accent hover:text-foreground lg:hidden"
+        >
+          <span>Extras · code, body, material, variant, year</span>
+          <ChevronDown
+            width={16}
+            height={16}
+            className={`shrink-0 transition-transform ${extrasOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+        <div className={`space-y-3 lg:block ${extrasOpen ? "block" : "hidden"}`}>
+          <Select
+            label="Model Code"
+            value={code}
+            onChange={setCode}
+            options={codeOptions}
+            placeholder={make ? "All model codes" : "Select a make first"}
+            disabled={!make}
+          />
+          <Select
+            label="Body Type"
+            value={body}
+            onChange={setBody}
+            options={bodyOptions}
+            placeholder={make ? "All body types" : "Select a make first"}
+            disabled={!make}
+          />
+          <Select
+            label="Material"
+            value={material}
+            onChange={setMaterial}
+            options={materialOptions}
+            placeholder="All materials"
+          />
+          <Select
+            label="Variant"
+            value={variant}
+            onChange={(v) => {
+              setVariant(v);
+              setYears("");
+            }}
+            options={variantOptions}
+            placeholder={make ? "All variants" : "Select a make first"}
+            disabled={!make}
+          />
+          <Select
+            label="Year"
+            value={years}
+            onChange={setYears}
+            options={yearsOptions}
+            placeholder={make ? "All years" : "Select a make first"}
+            disabled={!make}
+          />
+        </div>
 
           {(make || model || code || body || material || variant || years || type || q) && (
             <button
