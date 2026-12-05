@@ -116,10 +116,10 @@ export const exhaustRoutes: ExhaustRoute[] = [
   },
   {
     key: "opf-delete",
-    name: "OPF / GPF Delete",
+    name: "OPF / GPF Sports Pipe",
     catalogueNames: ["OPF DELETE"],
     tagline: "For OPF/GPF-equipped cars",
-    what: "Later M cars carry a particulate filter (OPF/GPF) that heavily muffles and restricts. Our delete section replaces it for full flow and sound.",
+    what: "Later M cars carry a particulate filter (OPF/GPF) that heavily muffles and restricts. Our sports section replaces it for full flow and sound.",
     sound: "Removes the biggest muffling restriction on modern M cars — transforms a quiet OPF car into a proper M soundtrack.",
     power: "Meaningful flow gains on filter-equipped cars, especially alongside a sports-cat or decat and a remap.",
     legal: "Track/off-road use only on OPF/GPF cars — we'll confirm whether your exact car is a filter model before quoting.",

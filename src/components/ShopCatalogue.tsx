@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import makesModels from "@/data/makesModels.json";
-import { vehicleImage, exhaustWhiteImage } from "@/lib/vehicleImage";
+import { vehicleImage } from "@/lib/vehicleImage";
 import { isHiddenRow } from "@/lib/catalogueFilters";
-import { Cart, ChevronDown } from "./icons";
+import { ChevronDown } from "./icons";
+import SystemCard from "./SystemCard";
+import { groupRows, type CatRow } from "@/lib/systemGroups";
 
-// catalogue row: [make, model, variant, years, product, price, bodyType, modelCode, material]
-type Row = [string, string, string, string, string, number, string, string, string];
+type Row = CatRow;
 
 const MAKES = Object.keys(makesModels as Record<string, string[]>);
 
@@ -145,9 +145,12 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
     });
   }, [rows, make, model, code, body, material, variant, years, type, q]);
 
+  // Group filtered rows into one card per car + system family (shared logic).
+  const groups = useMemo(() => groupRows(filtered), [filtered]);
+
   useEffect(() => setLimit(PAGE), [make, model, code, body, material, variant, years, type, q]);
 
-  const shown = filtered.slice(0, limit);
+  const shown = groups.slice(0, limit);
 
   return (
     <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
@@ -296,80 +299,41 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
         <p className="mb-6 text-sm text-muted">
           {loading
             ? "Loading catalogue…"
-            : `${filtered.length.toLocaleString()} ${
-                filtered.length === 1 ? "product" : "products"
+            : `${groups.length.toLocaleString()} ${
+                groups.length === 1 ? "system" : "systems"
               }`}
         </p>
 
-        {/* Grid */}
+        {/* Grid — one card per car + system family, with option dropdowns */}
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map((r, i) => (
-          <div
-            key={i}
-            className="group flex h-full flex-col overflow-hidden rounded-none border border-border bg-surface transition hover:-translate-y-1 hover:border-accent/50"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden bg-white">
-              <Image
-                src={vehicleImage(r[0], r[4], r[1], r[2])}
-                alt={`${r[0]} ${r[1]} ${r[4]}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
-              />
-              {/* Hover: cross-fade to the exhaust system on a white background.
-                  PLACEHOLDER render for now — swap per-car renders in later. */}
-              <Image
-                src={exhaustWhiteImage(r[0], r[1], r[2])}
-                alt={`${r[0]} ${r[4]} exhaust system`}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              />
-              <span className="absolute left-3 top-3 z-10 rounded-full bg-black/70 px-3 py-1 text-xs uppercase tracking-wider text-white/90">
-                {r[0]}
-              </span>
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-1.5 pt-6 text-[0.6rem] uppercase tracking-wider text-white/50 transition-opacity duration-500 group-hover:opacity-0">
-                Image for illustration purposes only
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-display text-base uppercase leading-tight text-foreground">
-                {r[4]}
-                {r[8] === "Titanium" && (
-                  <span className="text-accent"> · Titanium</span>
-                )}
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                {r[1]}
-                {r[2] ? ` · ${r[2]}` : ""}
-                {r[3] ? ` · ${r[3]}` : ""}
-              </p>
-              <p className="mt-3 text-lg font-bold text-accent">
-                {r[5] ? `£${r[5].toLocaleString()}` : "POA"}
-              </p>
-              <a
-                href="/contact"
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-border py-2.5 text-sm font-semibold text-foreground transition group-hover:border-accent group-hover:bg-accent group-hover:text-white"
-              >
-                <Cart width={16} height={16} /> Enquire
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {shown.length < filtered.length && (
-        <div className="mt-10 flex justify-center">
-          <button
-            onClick={() => setLimit((l) => l + PAGE)}
-            className="rounded-full border border-border px-8 py-3 text-sm font-extrabold text-foreground transition hover:border-accent hover:bg-accent hover:text-white"
-          >
-            Load more ({(filtered.length - shown.length).toLocaleString()} more)
-          </button>
+          {shown.map((g) => (
+            <SystemCard
+              key={g.key}
+              family={g.family}
+              make={g.make}
+              model={g.model}
+              variant={g.variant}
+              years={g.years}
+              image={vehicleImage(g.make, g.product, g.model, g.variant)}
+              variants={g.variants}
+              hasTips={g.hasTips}
+              hasValveOption={g.hasValveOption}
+            />
+          ))}
         </div>
-      )}
 
-      {!loading && filtered.length === 0 && (
+        {shown.length < groups.length && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => setLimit((l) => l + PAGE)}
+              className="rounded-full border border-border px-8 py-3 text-sm font-extrabold text-foreground transition hover:border-accent hover:bg-accent hover:text-white"
+            >
+              Load more ({(groups.length - shown.length).toLocaleString()} more)
+            </button>
+          </div>
+        )}
+
+      {!loading && groups.length === 0 && (
         <p className="mt-10 rounded-none border border-border bg-surface px-6 py-10 text-center text-muted">
           No products match those filters. Try clearing some, or{" "}
           <a href="/contact" className="text-accent">

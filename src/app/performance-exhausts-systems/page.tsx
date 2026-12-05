@@ -1,9 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PageNews from "@/components/PageNews";
 import Newsletter from "@/components/Newsletter";
-import ExhaustFinderMini from "@/components/ExhaustFinderMini";
+import CustomBuilder from "@/components/CustomBuilder";
 import { popularBuilds } from "@/lib/popularBuilds";
 import InquiryForm from "@/components/InquiryForm";
 import { Button, Section } from "@/components/ui";
@@ -132,53 +130,10 @@ export default function Page() {
         </div>
       </Section>
 
-      {/* Featured & popular builds — exhaust finder on the left, a set of 6
-          custom builds on the right (2-up), each opening the Inquire Now form. */}
+      {/* Find your car → fitted custom-build results (distinct from the shop);
+          falls back to the featured builds when nothing is selected. */}
       <Section className="pt-10 md:pt-14">
-        <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-8">
-          {/* Left: exhaust finder */}
-          <aside className="mb-8 lg:mb-0">
-            <ExhaustFinderMini />
-          </aside>
-
-          {/* Right: custom builds */}
-          <div>
-            <div className="mb-6">
-              <span className="eyebrow">Featured &amp; popular</span>
-              <h2 className="font-display text-3xl uppercase text-foreground sm:text-4xl">
-                Our Builds
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-muted">
-                A mix of the cars we&apos;re asked for most and our featured custom
-                builds. Tap any to inquire about a build for yours.
-              </p>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {showcase.map((p) => (
-                <Link
-                  key={p.car}
-                  href="#enquire"
-                  className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-none border border-border"
-                >
-                  <Image
-                    src={p.image}
-                    alt={`${p.car} — ${p.label}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="absolute inset-0 object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                  <div className="relative p-5">
-                    <span className="eyebrow">{p.car}</span>
-                    <h3 className="font-display mt-1.5 text-lg uppercase leading-tight text-white">
-                      {p.label}
-                    </h3>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
+        <CustomBuilder builds={showcase} />
       </Section>
 
       <Section className="py-16 md:py-24">
