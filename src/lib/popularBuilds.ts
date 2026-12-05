@@ -152,14 +152,6 @@ export const popularBuilds: PopularBuild[] = [
     model: "812 Superfast",
   },
   {
-    car: "McLaren 720S",
-    // (orange angled cat-back shot — not the top-view)
-    tag: "4.0 V8 TT · Cat-Back",
-    image: `${SUP}/dku-mclaren-720s-papayaorange-catback.webp`,
-    make: "McLaren",
-    model: "720S",
-  },
-  {
     car: "McLaren 650S",
     tag: "3.8 V8 TT · Sports Cat-Back",
     image: `${SUP}/dku-mclaren-650s-volcanoyellow-chrome-topview.webp`,
