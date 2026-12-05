@@ -24,6 +24,9 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
   const [code, setCode] = useState(""); // model code (chassis)
   const [variant, setVariant] = useState("");
   const [fuel, setFuel] = useState(""); // Petrol / Diesel / Hybrid
+  // Advanced filters live under an "Extras" expander on mobile so the finder
+  // stays short and the results are visible (always shown on desktop).
+  const [extrasOpen, setExtrasOpen] = useState(false);
 
   useEffect(() => {
     fetch("/data/catalogue.json")
@@ -31,6 +34,11 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
       .then((d: CatRow[]) => setRows(d))
       .catch(() => {});
   }, []);
+
+  // Reveal Extras if an advanced filter is active so it isn't hidden on mobile.
+  useEffect(() => {
+    if (code || fuel || variant) setExtrasOpen(true);
+  }, [code, fuel, variant]);
 
   const models = make ? (makesModels as Record<string, string[]>)[make] || [] : [];
   const selected = make && model;
@@ -119,36 +127,53 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
             placeholder={make ? "All models" : "Select a make first"}
             disabled={!make}
           />
-          <Select
-            label="Model Code"
-            value={code}
-            onChange={(v) => {
-              setCode(v);
-              setVariant("");
-            }}
-            options={codeOptions}
-            placeholder={selected ? "All model codes" : "Select a model first"}
-            disabled={!selected || codeOptions.length === 0}
-          />
-          <Select
-            label="Fuel Type"
-            value={fuel}
-            onChange={(v) => {
-              setFuel(v);
-              setVariant("");
-            }}
-            options={fuelOptions}
-            placeholder={selected ? "All fuel types" : "Select a model first"}
-            disabled={!selected || fuelOptions.length === 0}
-          />
-          <Select
-            label="Variant"
-            value={variant}
-            onChange={setVariant}
-            options={variantOptions}
-            placeholder={selected ? "All variants" : "Select a model first"}
-            disabled={!selected || variantOptions.length === 0}
-          />
+          {/* Advanced filters — tucked into "Extras" on mobile so the finder
+              stays short; always shown on desktop. */}
+          <button
+            type="button"
+            onClick={() => setExtrasOpen((o) => !o)}
+            aria-expanded={extrasOpen}
+            className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted transition hover:border-accent hover:text-foreground lg:hidden"
+          >
+            <span>Extras · model code, fuel, variant</span>
+            <ChevronDown
+              width={16}
+              height={16}
+              className={`shrink-0 transition-transform ${extrasOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+          <div className={`space-y-3 lg:block ${extrasOpen ? "block" : "hidden"}`}>
+            <Select
+              label="Model Code"
+              value={code}
+              onChange={(v) => {
+                setCode(v);
+                setVariant("");
+              }}
+              options={codeOptions}
+              placeholder={selected ? "All model codes" : "Select a model first"}
+              disabled={!selected || codeOptions.length === 0}
+            />
+            <Select
+              label="Fuel Type"
+              value={fuel}
+              onChange={(v) => {
+                setFuel(v);
+                setVariant("");
+              }}
+              options={fuelOptions}
+              placeholder={selected ? "All fuel types" : "Select a model first"}
+              disabled={!selected || fuelOptions.length === 0}
+            />
+            <Select
+              label="Variant"
+              value={variant}
+              onChange={setVariant}
+              options={variantOptions}
+              placeholder={selected ? "All variants" : "Select a model first"}
+              disabled={!selected || variantOptions.length === 0}
+            />
+          </div>
           {selected && (
             <button
               onClick={() => {
