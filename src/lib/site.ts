@@ -384,7 +384,7 @@ export const posts: Post[] = [
     category: "Guide",
     date: "2026-11-18",
     readMins: 7,
-    image: "/images/products/supercars/dku-mclaren-720s-papayaorange-catback.webp",
+    image: "/images/articles/bmw-m140i-exhaust-upgrade-uk.webp",
   },
   {
     slug: "stainless-steel-vs-titanium-exhaust",

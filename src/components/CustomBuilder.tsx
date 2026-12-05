@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import makesModels from "@/data/makesModels.json";
 import { vehicleImage } from "@/lib/vehicleImage";
 import { isHiddenRow } from "@/lib/catalogueFilters";
 import { groupRows, fuelType, type CatRow } from "@/lib/systemGroups";
 import SystemCard from "./SystemCard";
-import { ArrowRight } from "./icons";
+import { ArrowRight, ChevronDown } from "./icons";
 
 const MAKES = Object.keys(makesModels as Record<string, string[]>);
 
@@ -70,6 +70,13 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
     );
     return groupRows(mine);
   }, [carRows, selected, code, variant, fuel]);
+
+  // Mobile: results are a left/right swipe carousel (same as the shop); sm+ grid.
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const scrollResults = (dir: number) => {
+    const el = resultsRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
 
   return (
     <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-8">
@@ -181,22 +188,45 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
               </p>
             </div>
             {groups.length > 0 ? (
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {groups.map((g) => (
-                  <SystemCard
-                    key={g.key}
-                    family={g.family}
-                    make={g.make}
-                    model={g.model}
-                    variant={g.variant}
-                    years={g.years}
-                    image={vehicleImage(g.make, g.product, g.model, g.variant)}
-                    variants={g.variants}
-                    hasTips={g.hasTips}
-                    hasValveOption={g.hasValveOption}
-                    fittedOnly
-                  />
-                ))}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => scrollResults(-1)}
+                  aria-label="Previous"
+                  className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent sm:hidden"
+                >
+                  <ChevronDown width={18} height={18} className="rotate-90" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollResults(1)}
+                  aria-label="Next"
+                  className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition hover:border-accent hover:text-accent sm:hidden"
+                >
+                  <ChevronDown width={18} height={18} className="-rotate-90" />
+                </button>
+                <div
+                  ref={resultsRef}
+                  className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 xl:grid-cols-3"
+                >
+                  {groups.map((g) => (
+                    <div key={g.key} className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink">
+                      <SystemCard
+                        family={g.family}
+                        make={g.make}
+                        model={g.model}
+                        variant={g.variant}
+                        years={g.years}
+                        image={vehicleImage(g.make, g.product, g.model, g.variant)}
+                        variants={g.variants}
+                        hasTips={g.hasTips}
+                        hasValveOption={g.hasValveOption}
+                        fittedOnly
+                        enquireHref="#enquire"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : (
               <p className="rounded-none border border-border bg-surface px-6 py-10 text-center text-muted">

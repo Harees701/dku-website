@@ -37,6 +37,7 @@ export default function SystemCard({
   hasTips,
   hasValveOption,
   fittedOnly = false,
+  enquireHref = "/contact",
 }: {
   family: string;
   make: string;
@@ -49,6 +50,9 @@ export default function SystemCard({
   hasValveOption: boolean;
   /** Custom-build mode: always fitted (no supply-only option), bespoke CTA. */
   fittedOnly?: boolean;
+  /** Where "Enquire" goes. Defaults to /contact so it always works; pages with
+   *  their own enquiry form (the custom-build page) pass "#enquire". */
+  enquireHref?: string;
 }) {
   const materials = useMemo(
     () => [...new Set(variants.map((v) => v.material))].sort((a) => (a === "Stainless Steel" ? -1 : 1)),
@@ -143,7 +147,7 @@ export default function SystemCard({
         <MediaButtons media={media} carName={`${make} ${model}`} />
 
         <a
-          href="#enquire"
+          href={enquireHref}
           className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-border py-2.5 text-sm font-semibold text-foreground transition group-hover:border-accent group-hover:bg-accent group-hover:text-white"
         >
           {fittedOnly ? "Enquire about this build" : (
