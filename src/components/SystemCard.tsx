@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Cart } from "./icons";
+import { isOffRoadFamily } from "@/lib/systemGroups";
 
 // One "system" per car (e.g. Cat-Back System) collapsing what used to be many
 // separate product cards. Dropdowns pick material / valve / tip finish / fitting
@@ -130,6 +131,11 @@ export default function SystemCard({
         <p className="-mt-1 text-[0.7rem] text-muted">
           inc VAT{fittedOnly ? " · built & fitted at Walsall / Cardiff" : ""}
         </p>
+        {isOffRoadFamily(family) && (
+          <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-wider text-amber-500">
+            Track / off-road use only · not UK road-legal
+          </p>
+        )}
 
         <a
           href="#enquire"

@@ -2,6 +2,7 @@ import PageHero from "@/components/PageHero";
 import PageNews from "@/components/PageNews";
 import Newsletter from "@/components/Newsletter";
 import CustomBuilder from "@/components/CustomBuilder";
+import MotorsportDisclaimer from "@/components/MotorsportDisclaimer";
 import { popularBuilds } from "@/lib/popularBuilds";
 import InquiryForm from "@/components/InquiryForm";
 import { Button, Section } from "@/components/ui";
@@ -174,6 +175,12 @@ export default function Page() {
             Inquire Now
           </Button>
         </div>
+      </Section>
+
+      {/* Mandatory disclaimer — we fabricate Motorsport Downpipes & OPF/GPF Bore
+          Pipes to order (track/off-road spec). */}
+      <Section className="pb-2 pt-6">
+        <MotorsportDisclaimer />
       </Section>
 
       {/* Inquire Now — custom exhaust enquiry (email or WhatsApp) */}

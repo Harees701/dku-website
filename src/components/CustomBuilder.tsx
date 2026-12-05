@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import makesModels from "@/data/makesModels.json";
 import { vehicleImage } from "@/lib/vehicleImage";
 import { isHiddenRow } from "@/lib/catalogueFilters";
-import { groupRows, type CatRow } from "@/lib/systemGroups";
+import { groupRows, fuelType, type CatRow } from "@/lib/systemGroups";
 import SystemCard from "./SystemCard";
 import { ArrowRight } from "./icons";
 
@@ -21,6 +21,9 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
   const [rows, setRows] = useState<CatRow[]>([]);
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
+  const [code, setCode] = useState(""); // model code (chassis)
+  const [variant, setVariant] = useState("");
+  const [fuel, setFuel] = useState(""); // Petrol / Diesel / Hybrid
 
   useEffect(() => {
     fetch("/data/catalogue.json")
@@ -32,13 +35,41 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
   const models = make ? (makesModels as Record<string, string[]>)[make] || [] : [];
   const selected = make && model;
 
+  // Rows for the chosen car (before the finer code/variant/fuel filters) — used
+  // to build the dropdown option lists so only real values show.
+  const carRows = useMemo(
+    () => rows.filter((r) => r[0] === make && r[1] === model && !isHiddenRow(r)),
+    [rows, make, model]
+  );
+  const codeOptions = useMemo(
+    () => [...new Set(carRows.map((r) => r[7]).filter(Boolean))].sort(),
+    [carRows]
+  );
+  const variantOptions = useMemo(
+    () =>
+      [...new Set(
+        carRows
+          .filter((r) => (!code || r[7] === code) && (!fuel || fuelType(r[2]) === fuel))
+          .map((r) => r[2])
+          .filter(Boolean)
+      )].sort(),
+    [carRows, code, fuel]
+  );
+  const fuelOptions = useMemo(
+    () => [...new Set(carRows.map((r) => fuelType(r[2])))].sort(),
+    [carRows]
+  );
+
   const groups = useMemo(() => {
     if (!selected) return [];
-    const mine = rows.filter(
-      (r) => r[0] === make && r[1] === model && !isHiddenRow(r)
+    const mine = carRows.filter(
+      (r) =>
+        (!code || r[7] === code) &&
+        (!variant || r[2] === variant) &&
+        (!fuel || fuelType(r[2]) === fuel)
     );
     return groupRows(mine);
-  }, [rows, make, model, selected]);
+  }, [carRows, selected, code, variant, fuel]);
 
   return (
     <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-8">
@@ -61,6 +92,9 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
             onChange={(v) => {
               setMake(v);
               setModel("");
+              setCode("");
+              setVariant("");
+              setFuel("");
             }}
             options={MAKES}
             placeholder="Select a make"
@@ -68,16 +102,54 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
           <Select
             label="Model"
             value={model}
-            onChange={setModel}
+            onChange={(v) => {
+              setModel(v);
+              setCode("");
+              setVariant("");
+              setFuel("");
+            }}
             options={models}
             placeholder={make ? "All models" : "Select a make first"}
             disabled={!make}
+          />
+          <Select
+            label="Model Code"
+            value={code}
+            onChange={(v) => {
+              setCode(v);
+              setVariant("");
+            }}
+            options={codeOptions}
+            placeholder={selected ? "All model codes" : "Select a model first"}
+            disabled={!selected || codeOptions.length === 0}
+          />
+          <Select
+            label="Fuel Type"
+            value={fuel}
+            onChange={(v) => {
+              setFuel(v);
+              setVariant("");
+            }}
+            options={fuelOptions}
+            placeholder={selected ? "All fuel types" : "Select a model first"}
+            disabled={!selected || fuelOptions.length === 0}
+          />
+          <Select
+            label="Variant"
+            value={variant}
+            onChange={setVariant}
+            options={variantOptions}
+            placeholder={selected ? "All variants" : "Select a model first"}
+            disabled={!selected || variantOptions.length === 0}
           />
           {selected && (
             <button
               onClick={() => {
                 setMake("");
                 setModel("");
+                setCode("");
+                setVariant("");
+                setFuel("");
               }}
               className="w-full rounded-lg border border-border py-2.5 text-sm font-semibold text-accent transition hover:border-accent"
             >

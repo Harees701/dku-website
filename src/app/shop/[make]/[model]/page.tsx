@@ -7,6 +7,7 @@ import { ArrowRight } from "@/components/icons";
 import InquiryForm from "@/components/InquiryForm";
 import TipFinishHero from "@/components/TipFinishHero";
 import UpgradeRoutes from "@/components/UpgradeRoutes";
+import MotorsportDisclaimer from "@/components/MotorsportDisclaimer";
 import PageNews from "@/components/PageNews";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
@@ -23,6 +24,7 @@ import {
   type Row,
 } from "@/lib/vehicleCatalogue";
 import { exhaustRoutes, headlineRoutes } from "@/lib/exhaustRoutes";
+import { isOffRoadFamily } from "@/lib/systemGroups";
 
 type Params = { make: string; model: string };
 
@@ -366,6 +368,9 @@ export default async function VehiclePage({
               );
             })}
           </div>
+          {routesForVehicle.some((r) => isOffRoadFamily(r.name)) && (
+            <MotorsportDisclaimer className="mt-8" />
+          )}
         </Section>
       </section>
 

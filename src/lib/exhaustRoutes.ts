@@ -51,7 +51,7 @@ export const exhaustRoutes: ExhaustRoute[] = [
   },
   {
     key: "decat",
-    name: "Decat Downpipe",
+    name: "Motorsport Downpipe",
     catalogueNames: ["DECAT"],
     tagline: "Maximum flow, track-focused",
     what: "A de-catted downpipe removes the catalyst entirely for the straightest, least-restricted path out of the turbo.",
@@ -105,7 +105,7 @@ export const exhaustRoutes: ExhaustRoute[] = [
   },
   {
     key: "centre-res-delete",
-    name: "Centre-Res / Single-Pipe Delete",
+    name: "Non-Resonated Centre Pipe",
     catalogueNames: ["CENTRE RES DELETE", "BACK BOX DELETE", "DUAL BACK BOX DELETE"],
     tagline: "The budget volume-up",
     what: "Removing the centre resonator (or back-box) and running a single straight pipe is the lowest-cost way to wake a car up.",
@@ -116,7 +116,7 @@ export const exhaustRoutes: ExhaustRoute[] = [
   },
   {
     key: "opf-delete",
-    name: "OPF / GPF Sports Pipe",
+    name: "OPF / GPF Bore Pipe",
     catalogueNames: ["OPF DELETE"],
     tagline: "For OPF/GPF-equipped cars",
     what: "Later M cars carry a particulate filter (OPF/GPF) that heavily muffles and restricts. Our sports section replaces it for full flow and sound.",

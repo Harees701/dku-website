@@ -22,20 +22,46 @@ export type SystemGroup = {
   minPrice: number;
 };
 
+// Family labels follow the Google-compliance terminology guide — no "delete" /
+// "decat" strings in customer-facing names (they trip Merchant Center / Ads bots).
 export function familyOf(product: string): string {
   const p = product.toLowerCase();
   if (/z pipe/.test(p)) return "Z-Pipe";
-  if (/opf delete/.test(p)) return "OPF Sports Pipe";
-  if (/back box delete|dual back box/.test(p)) return "Back Box Delete";
-  if (/centre res|resonator bypass/.test(p)) return "Centre Res Delete";
-  if (/sports cat/.test(p)) return "Sports Cat";
-  if (/\bdecat\b/.test(p)) return "Decat";
+  if (/opf delete/.test(p)) return "OPF / GPF Bore Pipe";
+  if (/back box delete|dual back box/.test(p)) return "Straight-Through Rear Section";
+  if (/centre res|resonator bypass/.test(p)) return "Non-Resonated Centre Pipe";
+  if (/sports cat/.test(p)) return "High-Flow Sports Cat";
+  if (/\bdecat\b/.test(p)) return "Motorsport Downpipe";
   if (/downpipe-back|front pipe-back/.test(p)) return "Downpipe-Back System";
   return "Cat-Back System"; // cat-backs, full systems, non-res, axle/rear, filter-back …
 }
 
+// Derive fuel type from the variant/engine designation. Real variant strings are
+// messy, so this is deliberately defensive:
+//   • Diesel is checked FIRST so diesel badges that contain an "e" (e-HDi,
+//     e-tron-lookalikes) aren't mistaken for hybrids by the "…e" rule.
+//   • Diesel markers cover badges that aren't word-isolated (BiTDI, BlueHDi,
+//     i-DTEC), Mercedes CDI, Honda i-DTEC, Mini Cooper D/SD, GTD, and a 2-3
+//     digit engine code ending in d (320d, 520d, M40d).
+//   • Hybrid needs a real badge (330e, A250e, GTE, PHEV, E-Hybrid, plug-in) —
+//     a bare "<displacement> e" like "1.6 e-HDi" must NOT count.
+export function fuelType(variant: string): "Petrol" | "Diesel" | "Hybrid" {
+  const v = ` ${(variant || "").toLowerCase().replace(/[^a-z0-9.\s-]/g, " ")} `;
+  if (
+    /diesel|tdi|hdi|cdti|\bcdi\b|dci|crdi|bluetec|d4d|d-4d|dtec|duratorq|\d{2,3}\s?d\b|\d\.\d\s?d\b|\bgtd\b|cooper\s?s?d\b/.test(v)
+  )
+    return "Diesel";
+  if (/hybrid|phev|plug-?in|e-hybrid|e-tron|\bgte\b|\d{3}x?e\b/.test(v)) return "Hybrid";
+  return "Petrol";
+}
+
 // Only cat-back / full systems ship with finished tips.
 export const TIP_FAMILIES = new Set(["Cat-Back System"]);
+
+// Families that remove a catalyst / particulate filter → track/off-road only,
+// so they must carry the mandatory motorsport disclaimer.
+export const OFF_ROAD_FAMILIES = new Set(["Motorsport Downpipe", "OPF / GPF Bore Pipe"]);
+export const isOffRoadFamily = (family: string) => OFF_ROAD_FAMILIES.has(family);
 
 /** Group catalogue rows into one entry per car + system family. */
 export function groupRows(rows: CatRow[]): SystemGroup[] {
