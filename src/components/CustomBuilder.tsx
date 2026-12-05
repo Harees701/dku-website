@@ -281,6 +281,8 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
   );
 }
 
+// Custom dropdown (not a native <select>) so a long variant list stays a short,
+// scrollable panel on mobile instead of an OS picker that fills the screen.
 function Select({
   label,
   value,
@@ -296,24 +298,83 @@ function Select({
   placeholder: string;
   disabled?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const pick = (v: string) => {
+    onChange(v);
+    setOpen(false);
+  };
+
   return (
-    <label className="block">
+    <div className="block" ref={ref}>
       <span className="mb-1.5 block text-xs uppercase tracking-wider text-muted">
         {label}
       </span>
-      <select
-        value={value}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none ring-accent/40 transition focus:ring-2 disabled:opacity-50"
-      >
-        <option value="">{placeholder}</option>
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
-      </select>
-    </label>
+      <div className="relative">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => setOpen((o) => !o)}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          className="flex h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 text-left text-sm outline-none ring-accent/40 transition focus:ring-2 disabled:opacity-50"
+        >
+          <span className={`truncate ${value ? "text-foreground" : "text-muted"}`}>
+            {value || placeholder}
+          </span>
+          <ChevronDown
+            width={18}
+            height={18}
+            className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+        {open && !disabled && (
+          <ul
+            role="listbox"
+            className="absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-lg border border-border bg-surface py-1 shadow-xl"
+          >
+            <li>
+              <button
+                type="button"
+                onClick={() => pick("")}
+                className={`block w-full px-3 py-2 text-left text-sm transition hover:bg-accent/10 ${
+                  value ? "text-muted" : "font-semibold text-accent"
+                }`}
+              >
+                {placeholder}
+              </button>
+            </li>
+            {options.map((o) => (
+              <li key={o}>
+                <button
+                  type="button"
+                  onClick={() => pick(o)}
+                  className={`block w-full px-3 py-2 text-left text-sm transition hover:bg-accent/10 ${
+                    o === value ? "bg-accent/10 font-semibold text-accent" : "text-foreground"
+                  }`}
+                >
+                  {o}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
   );
 }
