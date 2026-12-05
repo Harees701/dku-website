@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { trackLead } from "@/lib/analytics";
 import { Mail, Pin, WhatsApp } from "./icons";
 
 // Reusable "Inquire Now" form for the service pages (ECU, Vehicle Security,
@@ -74,6 +75,7 @@ export default function InquiryForm({
       `${service} enquiry${branch ? ` (${branch})` : ""} — ${f.make} ${f.model}`.trim(),
     );
     const body = encodeURIComponent(summary());
+    trackLead("email", { service });
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
   }
 
@@ -82,6 +84,7 @@ export default function InquiryForm({
     if (base) return setError(`Please add ${base} first.`);
     setError("");
     const text = encodeURIComponent(summary());
+    trackLead("whatsapp", { service });
     window.open(`https://wa.me/${site.whatsapp}?text=${text}`, "_blank", "noopener");
   }
 

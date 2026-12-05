@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site, locations } from "@/lib/site";
+import { trackLead } from "@/lib/analytics";
 import { ArrowRight, Check, Mail, Phone, Pin, WhatsApp } from "./icons";
 
 // Consultation booking. Submits to /api/book, which writes the appointment into
@@ -123,7 +124,10 @@ export default function BookConsultation() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (data?.ok) return setStatus("done");
+      if (data?.ok) {
+        trackLead("booking", { mode });
+        return setStatus("done");
+      }
       if (data?.error === "day_full") {
         setStatus("idle");
         setAvail({ remaining: 0, cap: data.cap ?? 5 });

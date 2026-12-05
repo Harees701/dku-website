@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
+import Analytics from "@/components/Analytics";
+import CookieConsent from "@/components/CookieConsent";
 import { locations, site } from "@/lib/site";
 import { branches } from "@/lib/branches";
 
@@ -124,6 +126,7 @@ export default function RootLayout({
         className="min-h-screen bg-background antialiased"
         suppressHydrationWarning
       >
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -132,6 +135,7 @@ export default function RootLayout({
         <main className="relative">{children}</main>
         <Footer />
         <FloatingButtons />
+        <CookieConsent />
       </body>
     </html>
   );

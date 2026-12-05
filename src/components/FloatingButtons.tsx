@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { trackLead } from "@/lib/analytics";
 import { Calendar, Phone, WhatsApp } from "./icons";
 
 export default function FloatingButtons() {
@@ -8,6 +11,7 @@ export default function FloatingButtons() {
       <a
         href="tel:01215024844"
         aria-label="Call DKU Performance"
+        onClick={() => trackLead("call", { source: "floating" })}
         className="group flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/30 ring-4 ring-accent/20 transition hover:scale-105 hover:bg-accent-hot"
       >
         <Phone width={24} height={24} />
@@ -27,6 +31,7 @@ export default function FloatingButtons() {
         target="_blank"
         rel="noreferrer"
         aria-label="WhatsApp DKU Performance"
+        onClick={() => trackLead("whatsapp", { source: "floating" })}
         className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-green-500/30 ring-4 ring-green-500/20 transition hover:scale-105"
       >
         <WhatsApp width={28} height={28} />

@@ -8,6 +8,13 @@ import Newsletter from "@/components/Newsletter";
 import SocialIcons from "@/components/SocialIcons";
 import { ArrowRight, Pin } from "@/components/icons";
 import { locations } from "@/lib/site";
+import type { Metadata } from "next";
+
+// Homepage canonical (the root layout sets title/description/OG; the canonical
+// is per-page). Points at the site root to avoid duplicate-page issues.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

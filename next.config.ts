@@ -28,6 +28,25 @@ const nextConfig: NextConfig = {
         destination: "https://www.dkuperformance.com/:path*",
         permanent: true,
       },
+      // Legacy .co.uk (Shopify) URL map → keep old links & SEO equity alive so
+      // nothing 404s after the switch. All permanent (301).
+      { source: "/pages/exhaust-systems", destination: "/performance-exhausts-systems", permanent: true },
+      { source: "/exhausts", destination: "/performance-exhausts-systems", permanent: true },
+      { source: "/exhausts/:path*", destination: "/performance-exhausts-systems", permanent: true },
+      { source: "/get-a-quote", destination: "/contact", permanent: true },
+      { source: "/pages/get-a-quote", destination: "/contact", permanent: true },
+      // Blog posts moved from Shopify /blogs/news/* to /news/*
+      { source: "/blogs/news/:slug", destination: "/news/:slug", permanent: true },
+      { source: "/blogs/:blog/:slug", destination: "/news/:slug", permanent: true },
+      // ECU remapping
+      { source: "/pages/ecu-remapping", destination: "/ecu-remapping", permanent: true },
+      { source: "/pages/remapping", destination: "/ecu-remapping", permanent: true },
+      { source: "/pages/ecu-remap", destination: "/ecu-remapping", permanent: true },
+      // DPF / carbon cleaning
+      { source: "/pages/dpf-cleaning", destination: "/dpf-cleaning", permanent: true },
+      { source: "/pages/dpf", destination: "/dpf-cleaning", permanent: true },
+      { source: "/pages/hydrocarbon-cleaning", destination: "/dpf-cleaning", permanent: true },
+      { source: "/pages/carbon-cleaning", destination: "/dpf-cleaning", permanent: true },
     ];
   },
 };
