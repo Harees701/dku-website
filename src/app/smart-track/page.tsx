@@ -8,7 +8,7 @@ import { Section } from "@/components/ui";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "SmarTrack S5PLUSiMOB Vehicle Tracker | DKU Performance",
+  title: "SmarTrack S5PLUSiMOB Vehicle Tracker",
   description:
     "Track, immobilise, and remotely start your car with the Thatcham and insurance approved SmarTrack S5PLUSiMOB vehicle security system, fitted by DKU Performance.",
   path: "/smart-track",
