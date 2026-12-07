@@ -8,21 +8,23 @@
 //   NEXT_PUBLIC_GADS_LABEL_PURCHASE    conversion label for shop purchases/enquiries
 //   NEXT_PUBLIC_GADS_PHONE_LABEL       call-tracking (forwarding number) label
 //
-// Account 383-194-7410 → default tag id AW-3831947410. CONFIRM the real Google
-// tag id in Google Ads (Tools → Google tag) and set the labels for each
-// conversion action; until a label is set, the action still fires as a named
-// gtag event so it can be imported later.
+// The real Google Ads conversion ID is AW-991241789 — verified from the live
+// conversion-action snippets in the account (Goals → Conversions). (The old
+// AW-3831947410 was a wrong guess derived from the account number 383-194-7410
+// and recorded nothing.) The five labels below are DKU's Secondary website
+// conversion actions (Phone call / WhatsApp / Email / Consultation / Shop
+// enquiry). All are overridable via env but baked in so tracking works on deploy.
 
-export const GADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-3831947410";
+export const GADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-991241789";
 
 export type LeadAction = "call" | "whatsapp" | "email" | "booking" | "purchase";
 
 const LABELS: Record<LeadAction, string | undefined> = {
-  call: process.env.NEXT_PUBLIC_GADS_LABEL_CALL,
-  whatsapp: process.env.NEXT_PUBLIC_GADS_LABEL_WHATSAPP,
-  email: process.env.NEXT_PUBLIC_GADS_LABEL_EMAIL,
-  booking: process.env.NEXT_PUBLIC_GADS_LABEL_BOOKING,
-  purchase: process.env.NEXT_PUBLIC_GADS_LABEL_PURCHASE,
+  call: process.env.NEXT_PUBLIC_GADS_LABEL_CALL || "4osiCM61_MYdEL3M1NgD",
+  whatsapp: process.env.NEXT_PUBLIC_GADS_LABEL_WHATSAPP || "XzVfCMu1_MYdEL3M1NgD",
+  email: process.env.NEXT_PUBLIC_GADS_LABEL_EMAIL || "TcPoCMK1_MYdEL3M1NgD",
+  booking: process.env.NEXT_PUBLIC_GADS_LABEL_BOOKING || "JvnQCMi1_MYdEL3M1NgD",
+  purchase: process.env.NEXT_PUBLIC_GADS_LABEL_PURCHASE || "9OD7CMW1_MYdEL3M1NgD",
 };
 
 export const PHONE_CONVERSION_LABEL = process.env.NEXT_PUBLIC_GADS_PHONE_LABEL;
