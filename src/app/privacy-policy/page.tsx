@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
           <p>a) We use your personal information to:</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>Process and fulfil your orders.</li>
-            <li>Respond to your inquiries and provide customer support.</li>
+            <li>Respond to your enquiries and provide customer support.</li>
             <li>
               Send you updates, newsletters, and marketing communications (with
               your consent)
@@ -171,7 +171,7 @@ export default function PrivacyPolicyPage() {
           </ul>
           <p>
             To exercise any of these rights or for any privacy-related
-            inquiries, please contact us using the contact details provided at
+            enquiries, please contact us using the contact details provided at
             the end of this policy.
           </p>
 

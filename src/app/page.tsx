@@ -330,7 +330,7 @@ export default function Home() {
           </div>
           <div className="mt-8 text-center">
             <Button href="/contact" arrow>
-              Inquire for more
+              Enquire for more
             </Button>
           </div>
         </div>

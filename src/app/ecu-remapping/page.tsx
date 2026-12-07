@@ -178,11 +178,11 @@ export default function Page() {
         </div>
       </Section>
 
-      {/* Inquire Now — ECU remap enquiry (email or WhatsApp) */}
+      {/* Enquire Now — ECU remap enquiry (email or WhatsApp) */}
       <Section className="py-16 md:py-24">
         <InquiryForm
           service="ECU Remapping"
-          heading="Inquire Now — ECU Remap"
+          heading="Enquire Now — ECU Remap"
           sub="Send us your make, model, year and variant and we'll come straight back with the best remap and the power gains for your car — by email or WhatsApp."
         />
       </Section>

@@ -272,7 +272,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-muted">
                 A mix of the cars we&apos;re asked for most and our featured custom
-                builds. Pick your car on the left, or tap any to inquire.
+                builds. Pick your car on the left, or tap any to enquire.
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">

@@ -142,11 +142,11 @@ export default function SmartTrackPage() {
         </div>
       </Section>
 
-      {/* Inquire Now — SmarTrack enquiry (email or WhatsApp) */}
+      {/* Enquire Now — SmarTrack enquiry (email or WhatsApp) */}
       <Section className="py-16 md:py-24">
         <InquiryForm
           service="SmarTrack GPS Tracking"
-          heading="Inquire Now — SmarTrack Fitting"
+          heading="Enquire Now — SmarTrack Fitting"
           sub="Want the SmarTrack S5PLUSiMOB fitted to your vehicle? Send your details for a quote — by email or WhatsApp for the fastest response."
         />
       </Section>

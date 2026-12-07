@@ -85,7 +85,7 @@ export default function GhostImmobiliserPage() {
             </p>
             <div className="mt-8">
               <Button href="#enquire" arrow>
-                Inquire Now
+                Enquire Now
               </Button>
             </div>
           </div>
@@ -152,11 +152,11 @@ export default function GhostImmobiliserPage() {
         </div>
       </Section>
 
-      {/* Inquire Now — Ghost immobiliser enquiry (email or WhatsApp) */}
+      {/* Enquire Now — Ghost immobiliser enquiry (email or WhatsApp) */}
       <Section className="pb-16 md:pb-24">
         <InquiryForm
           service="Autowatch Ghost Immobiliser"
-          heading="Inquire Now — Ghost Immobiliser"
+          heading="Enquire Now — Ghost Immobiliser"
           sub="Send your vehicle details for a quote on a professionally fitted Autowatch Ghost-II — by email or WhatsApp for the fastest response."
         />
       </Section>
