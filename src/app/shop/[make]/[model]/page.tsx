@@ -451,6 +451,28 @@ export default async function VehiclePage({
         </Section>
       </section>
 
+      {/* ---------- FITTING LOCATIONS — internal links to the local-SEO pages ---------- */}
+      <Section className="pt-4 pb-2">
+        <div className="rounded-none border border-border bg-surface p-8 text-center md:p-10">
+          <p className="eyebrow mb-3">Supplied or fitted</p>
+          <h2 className="font-display text-2xl uppercase leading-tight text-foreground sm:text-3xl">
+            {v.name} exhausts — built &amp; fitted at our workshops
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+            Order supply-only for fast UK &amp; worldwide delivery, or have your {v.name} system
+            fitted by our team — full inspection and road test included. Two workshops:
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button href="/locations/walsall" variant="outline" arrow>
+              {v.model} exhausts in Walsall
+            </Button>
+            <Button href="/locations/cardiff" variant="outline" arrow>
+              {v.model} exhausts in Cardiff
+            </Button>
+          </div>
+        </div>
+      </Section>
+
       {/* ---------- ENQUIRE ---------- */}
       <Section className="py-16 md:py-24">
         <InquiryForm
