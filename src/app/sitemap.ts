@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "",
         ...navHrefs,
         "/case-studies",
-        "/cardiff",
         "/ghost-immobiliser",
         "/smart-track",
         "/privacy-policy",

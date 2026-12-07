@@ -35,6 +35,9 @@ const nextConfig: NextConfig = {
       { source: "/exhausts/:path*", destination: "/performance-exhausts-systems", permanent: true },
       { source: "/get-a-quote", destination: "/contact", permanent: true },
       { source: "/pages/get-a-quote", destination: "/contact", permanent: true },
+      // Consolidate the duplicate Cardiff page into the canonical, schema-rich
+      // location URL so Cardiff local-SEO authority isn't split across two pages.
+      { source: "/cardiff", destination: "/locations/cardiff", permanent: true },
       // Blog posts moved from Shopify /blogs/news/* to /news/*
       { source: "/blogs/news/:slug", destination: "/news/:slug", permanent: true },
       { source: "/blogs/:blog/:slug", destination: "/news/:slug", permanent: true },
