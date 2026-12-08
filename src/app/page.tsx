@@ -3,6 +3,8 @@ import { Button } from "@/components/ui";
 import ServicesCarousel from "@/components/ServicesCarousel";
 import PopularBuilds from "@/components/PopularBuilds";
 import HomeSearch from "@/components/HomeSearch";
+import ReviewsCarousel from "@/components/ReviewsCarousel";
+import { getBranch } from "@/lib/branches";
 import NewsCarousel from "@/components/NewsCarousel";
 import HomeContact from "@/components/HomeContact";
 import Newsletter from "@/components/Newsletter";
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const walsall = getBranch("walsall");
   return (
     <>
       {/* ---------------- HERO ---------------- */}
@@ -270,6 +273,16 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------------- REVIEWS (real Walsall Google reviews) ---------------- */}
+      {walsall && (
+        <ReviewsCarousel
+          reviews={walsall.reviews}
+          rating={walsall.rating}
+          reviewCount={walsall.reviewCount}
+          reviewsUrl={walsall.reviewsUrl}
+        />
+      )}
 
       {/* ---------------- OUR LOCATIONS ---------------- */}
       <section className="bg-background py-16 md:py-24">
