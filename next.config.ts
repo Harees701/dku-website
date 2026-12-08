@@ -22,10 +22,24 @@ const nextConfig: NextConfig = {
   // indexes one version of every page.
   async redirects() {
     return [
+      // Canonical host is www.dkuperformance.co.uk. Send both .com hosts and the
+      // bare .co.uk apex there so Google only indexes one version of every page.
       {
         source: "/:path*",
         has: [{ type: "host", value: "dkuperformance.com" }],
-        destination: "https://www.dkuperformance.com/:path*",
+        destination: "https://www.dkuperformance.co.uk/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.dkuperformance.com" }],
+        destination: "https://www.dkuperformance.co.uk/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "dkuperformance.co.uk" }],
+        destination: "https://www.dkuperformance.co.uk/:path*",
         permanent: true,
       },
       // Legacy .co.uk (Shopify) URL map → keep old links & SEO equity alive so

@@ -13,7 +13,7 @@ export const site = {
   description:
     "DKU Performance hand-builds custom stainless-steel and titanium performance exhaust systems, tailored to your car at our Walsall and Cardiff workshops. Cat-backs, downpipes, valve-control systems and more — supplied and professionally fitted.",
   ogImage: "/images/ui/DKU_OG.png",
-  url: "https://www.dkuperformance.com",
+  url: "https://www.dkuperformance.co.uk",
   email: "enquiries@dkuperformance.co.uk",
   disclaimer: "Using an illegal modified vehicle on public roads is an offence.",
   socials: {
