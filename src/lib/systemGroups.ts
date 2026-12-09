@@ -5,8 +5,10 @@
 import type { SystemVariant } from "@/components/SystemCard";
 
 // catalogue row: [make, model, variant, years, product, price, bodyType,
-// modelCode, material, fitting?, tipTier?]
-export type CatRow = [string, string, string, string, string, number, string, string, string, number?, string?];
+// modelCode, material, fitting?, tipTier?, engine?]
+// (bodyType/modelCode/material are now empty — the current source sheet doesn't
+// carry them; engine was added at index 11.)
+export type CatRow = [string, string, string, string, string, number, string, string, string, number?, string?, string?];
 
 export type SystemGroup = {
   key: string;
@@ -16,6 +18,7 @@ export type SystemGroup = {
   variant: string;
   years: string;
   product: string;
+  engine: string;
   variants: SystemVariant[];
   hasTips: boolean;
   hasValveOption: boolean;
@@ -73,8 +76,8 @@ export function groupRows(rows: CatRow[]): SystemGroup[] {
     if (!g) {
       g = {
         key, family, make: r[0], model: r[1], variant: r[2], years: r[3],
-        product: r[4], variants: [], hasTips: TIP_FAMILIES.has(family),
-        hasValveOption: false, minPrice: Infinity,
+        product: r[4], engine: (r[11] as string) || "", variants: [],
+        hasTips: TIP_FAMILIES.has(family), hasValveOption: false, minPrice: Infinity,
       };
       map.set(key, g);
     }

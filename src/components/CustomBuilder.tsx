@@ -21,7 +21,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
   const [rows, setRows] = useState<CatRow[]>([]);
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
-  const [code, setCode] = useState(""); // model code (chassis)
+  const [engine, setEngine] = useState(""); // engine size
   const [variant, setVariant] = useState("");
   const [fuel, setFuel] = useState(""); // Petrol / Diesel / Hybrid
   // Advanced filters live under an "Extras" expander on mobile so the finder
@@ -37,8 +37,8 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
 
   // Reveal Extras if an advanced filter is active so it isn't hidden on mobile.
   useEffect(() => {
-    if (code || fuel || variant) setExtrasOpen(true);
-  }, [code, fuel, variant]);
+    if (engine || fuel || variant) setExtrasOpen(true);
+  }, [engine, fuel, variant]);
 
   const models = make ? (makesModels as Record<string, string[]>)[make] || [] : [];
   const selected = make && model;
@@ -49,19 +49,19 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
     () => rows.filter((r) => r[0] === make && r[1] === model && !isHiddenRow(r)),
     [rows, make, model]
   );
-  const codeOptions = useMemo(
-    () => [...new Set(carRows.map((r) => r[7]).filter(Boolean))].sort(),
+  const engineOptions = useMemo(
+    () => [...new Set(carRows.map((r) => r[11] as string).filter(Boolean))].sort(),
     [carRows]
   );
   const variantOptions = useMemo(
     () =>
       [...new Set(
         carRows
-          .filter((r) => (!code || r[7] === code) && (!fuel || fuelType(r[2]) === fuel))
+          .filter((r) => (!engine || r[11] === engine) && (!fuel || fuelType(r[2]) === fuel))
           .map((r) => r[2])
           .filter(Boolean)
       )].sort(),
-    [carRows, code, fuel]
+    [carRows, engine, fuel]
   );
   const fuelOptions = useMemo(
     () => [...new Set(carRows.map((r) => fuelType(r[2])))].sort(),
@@ -72,12 +72,12 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
     if (!selected) return [];
     const mine = carRows.filter(
       (r) =>
-        (!code || r[7] === code) &&
+        (!engine || r[11] === engine) &&
         (!variant || r[2] === variant) &&
         (!fuel || fuelType(r[2]) === fuel)
     );
     return groupRows(mine);
-  }, [carRows, selected, code, variant, fuel]);
+  }, [carRows, selected, engine, variant, fuel]);
 
   // Mobile: results are a left/right swipe carousel (same as the shop); sm+ grid.
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -107,7 +107,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
             onChange={(v) => {
               setMake(v);
               setModel("");
-              setCode("");
+              setEngine("");
               setVariant("");
               setFuel("");
             }}
@@ -119,7 +119,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
             value={model}
             onChange={(v) => {
               setModel(v);
-              setCode("");
+              setEngine("");
               setVariant("");
               setFuel("");
             }}
@@ -135,7 +135,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
             aria-expanded={extrasOpen}
             className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted transition hover:border-accent hover:text-foreground lg:hidden"
           >
-            <span>Extras · model code, fuel, variant</span>
+            <span>Extras · engine, fuel, variant</span>
             <ChevronDown
               width={16}
               height={16}
@@ -144,15 +144,15 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
           </button>
           <div className={`space-y-3 lg:block ${extrasOpen ? "block" : "hidden"}`}>
             <Select
-              label="Model Code"
-              value={code}
+              label="Engine"
+              value={engine}
               onChange={(v) => {
-                setCode(v);
+                setEngine(v);
                 setVariant("");
               }}
-              options={codeOptions}
-              placeholder={selected ? "All model codes" : "Select a model first"}
-              disabled={!selected || codeOptions.length === 0}
+              options={engineOptions}
+              placeholder={selected ? "All engines" : "Select a model first"}
+              disabled={!selected || engineOptions.length === 0}
             />
             <Select
               label="Fuel Type"
@@ -179,7 +179,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
               onClick={() => {
                 setMake("");
                 setModel("");
-                setCode("");
+                setEngine("");
                 setVariant("");
                 setFuel("");
               }}
@@ -242,6 +242,7 @@ export default function CustomBuilder({ builds }: { builds: Build[] }) {
                         model={g.model}
                         variant={g.variant}
                         years={g.years}
+                        engine={g.engine}
                         image={vehicleImage(g.make, g.product, g.model, g.variant)}
                         variants={g.variants}
                         hasTips={g.hasTips}
