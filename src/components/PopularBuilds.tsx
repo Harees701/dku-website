@@ -10,7 +10,7 @@ import { ArrowRight, Play } from "./icons";
 // The cars DKU is known for, shown prominently so visitors see familiar,
 // desirable builds the moment they land. Two modes:
 //  - "shop":   each card deep-links to that car in the catalogue (real pricing)
-//  - "custom": each card is an "Inquire Now" for a custom build (href = #enquire
+//  - "custom": each card is an "Enquire Now" for a custom build (href = #enquire
 //              on the page, or /contact as a fallback)
 export default function PopularBuilds({
   variant = "shop",
@@ -201,7 +201,7 @@ export default function PopularBuilds({
                   {b.car}
                 </h3>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-accent transition group-hover:gap-2.5">
-                  {variant === "custom" ? "Inquire now" : "View options"}
+                  {variant === "custom" ? "Enquire now" : "View options"}
                   <ArrowRight width={15} height={15} />
                 </span>
               </div>

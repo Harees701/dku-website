@@ -36,7 +36,7 @@ const benefits = [
 ];
 
 // Real, photographed DKU builds on the Ventro One lift — matched to make,
-// model and variant. Each links to the Inquire Now form for a custom build.
+// model and variant. Each links to the Enquire Now form for a custom build.
 const featured = [
   {
     car: "Toyota Supra · Mk4 (A80)",
@@ -72,7 +72,7 @@ const featured = [
 
 // Mix the popular builds with the featured custom builds, capped at 8, so the
 // page leads with a varied set (our hero BMW builds + featured project cars)
-// without being overloaded. All link to the Inquire Now form.
+// without being overloaded. All link to the Enquire Now form.
 const showcase = (() => {
   const pop = popularBuilds.map((b) => ({ car: b.car, label: b.tag, image: b.image }));
   const feat = featured.map((p) => ({ car: p.car, label: p.title, image: p.image }));
@@ -173,7 +173,7 @@ export default function Page() {
 
         <div className="mt-12">
           <Button href="#enquire" arrow>
-            Inquire Now
+            Enquire Now
           </Button>
         </div>
       </Section>
@@ -184,11 +184,11 @@ export default function Page() {
         <MotorsportDisclaimer />
       </Section>
 
-      {/* Inquire Now — custom exhaust enquiry (email or WhatsApp) */}
+      {/* Enquire Now — custom exhaust enquiry (email or WhatsApp) */}
       <Section className="pb-4 md:pb-8">
         <InquiryForm
           service="Custom Build System"
-          heading="Inquire Now — Custom Build"
+          heading="Enquire Now — Custom Build"
           sub="Tell us your vehicle and we'll come straight back with a quote for a custom build — by email or WhatsApp, whichever's quickest."
         />
       </Section>

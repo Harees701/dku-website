@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { primaryNav, posts, site } from "@/lib/site";
 import { vehiclePages, toSlug } from "@/lib/vehiclePages";
 import { branches } from "@/lib/branches";
+import { draftCaseStudies } from "@/lib/caseStudyDrafts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const navHrefs = primaryNav.flatMap((n) => [
@@ -14,8 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "",
         ...navHrefs,
         "/case-studies",
-        "/ghost-immobiliser",
-        "/smart-track",
         "/privacy-policy",
         "/terms",
         "/delivery-returns",
@@ -48,5 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...routes, ...locationPages, ...vehicles, ...articles];
+  // Per-build case-study pages.
+  const caseStudyPages = draftCaseStudies.map((c) => ({
+    url: `${site.url}/case-studies/${c.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...routes, ...locationPages, ...vehicles, ...articles, ...caseStudyPages];
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, Section } from "@/components/ui";
 import { ArrowRight } from "@/components/icons";
-import { posts } from "@/lib/site";
+import { posts, site } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 import { articleBodies } from "@/lib/articles";
 
@@ -48,8 +48,64 @@ export default async function ArticlePage({
 
   const more = posts.filter((p) => p.slug !== slug).slice(0, 2);
 
+  // ---- Structured data: Article + (where the post is Q&A-shaped) FAQPage ----
+  // Blog posts are FAQ-style content; adding schema makes them eligible for rich
+  // results + AI-search citations. FAQPage is only emitted from headings that are
+  // genuine questions (end in "?") with the following paragraphs as the answer,
+  // so the markup always matches visible on-page content.
+  const img = post.image.startsWith("http") ? post.image : `${site.url}${post.image}`;
+  const published = new Date(post.date).toISOString();
+  const blocks = articleBodies[slug] ?? [];
+  const faqs: { q: string; a: string }[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const h = blocks[i].h?.trim();
+    if (h && h.endsWith("?")) {
+      const ans: string[] = [];
+      for (let j = i + 1; j < blocks.length && !blocks[j].h; j++) {
+        if (blocks[j].p) ans.push(blocks[j].p as string);
+      }
+      if (ans.length) faqs.push({ q: h, a: ans.join(" ") });
+    }
+  }
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.excerpt,
+        image: img,
+        datePublished: published,
+        dateModified: published,
+        author: { "@type": "Organization", name: site.name, url: site.url },
+        publisher: {
+          "@type": "Organization",
+          name: site.name,
+          logo: { "@type": "ImageObject", url: `${site.url}${site.ogImage}` },
+        },
+        mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/news/${post.slug}` },
+      },
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <article>
         {/* Hero */}
         <header className="relative overflow-hidden border-b border-border pt-36 pb-16 md:pt-44 md:pb-20">

@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 import { trackLead } from "@/lib/analytics";
 import { Mail, Pin, WhatsApp } from "./icons";
 
-// Reusable "Inquire Now" form for the service pages (ECU, Vehicle Security,
+// Reusable "Enquire Now" form for the service pages (ECU, Vehicle Security,
 // Custom Exhaust). Captures make / model / variant / year (+ optional reg) and
 // a message, then lets the visitor send it two ways for the fastest response:
 //  - Email  → opens a prefilled mail to site.email (the address already shown
@@ -14,7 +14,7 @@ import { Mail, Pin, WhatsApp } from "./icons";
 // No backend needed: both hand off to the device's mail / WhatsApp app.
 export default function InquiryForm({
   service,
-  heading = "Inquire Now",
+  heading = "Enquire Now",
   sub = "Send us your vehicle details and we'll come straight back with a quote — by email or WhatsApp, whichever's quickest for you.",
   id = "enquire",
   branch,

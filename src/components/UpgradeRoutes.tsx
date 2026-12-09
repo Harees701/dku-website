@@ -4,11 +4,11 @@ import { useState } from "react";
 import { site, locations } from "@/lib/site";
 import { ArrowRight, Mail, WhatsApp } from "./icons";
 
-// The "Five ways to upgrade" cards + the buy / fitting inquiry flow.
+// The "Five ways to upgrade" cards + the buy / fitting enquiry flow.
 // Each card shows two real prices — supply-only (item) and supplied-&-fitted
 // (item + fitting). Choosing a system opens a configurator where the customer
 // picks tip finish + supply-only vs fitted; if fitted, they choose a branch and
-// preferred dates. Submitting forwards the inquiry to HQ (email / WhatsApp) —
+// preferred dates. Submitting forwards the enquiry to HQ (email / WhatsApp) —
 // no card payment: HQ comes back to confirm a date, pre-made vs designed on-site.
 
 export type RouteCard = {
@@ -154,7 +154,7 @@ function Configurator({
           ? `${gbp(route.item)} system + ${gbp(route.fit)} fitting = ${gbp(route.item + route.fit)}`
           : "POA";
     return [
-      `${vehicleName} (${generation}) — exhaust inquiry`,
+      `${vehicleName} (${generation}) — exhaust enquiry`,
       "",
       `System: ${route.name}`,
       route.hasTips ? `Tip finish: ${finish}` : "",
@@ -189,7 +189,7 @@ function Configurator({
     if (miss) return setError(`Please add ${miss} first.`);
     if (!f.email.trim()) return setError("Add your email to send by email (or use WhatsApp).");
     setError("");
-    const subject = encodeURIComponent(`${vehicleName} ${route.name} — ${mode === "fitted" ? "fitting inquiry" : "supply-only order"}`);
+    const subject = encodeURIComponent(`${vehicleName} ${route.name} — ${mode === "fitted" ? "fitting enquiry" : "supply-only order"}`);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(summary())}`;
   }
   function sendWhatsApp() {
@@ -271,7 +271,7 @@ function Configurator({
               <DateField label="Alternative date (optional)" value={date2} onChange={(e) => setDate2(e.target.value)} />
             </div>
             <p className="mt-3 text-xs text-muted">
-              You're not paying yet — we'll forward your inquiry to HQ and come back to
+              You're not paying yet — we'll forward your enquiry to HQ and come back to
               confirm a date. You can still order supply-only instead at any time.
             </p>
           </div>
@@ -310,7 +310,7 @@ function Configurator({
             onClick={sendEmail}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-accent-hot"
           >
-            <Mail width={18} height={18} /> {mode === "fitted" ? "Send inquiry" : "Request to buy"}
+            <Mail width={18} height={18} /> {mode === "fitted" ? "Send enquiry" : "Request to buy"}
           </button>
           <button
             onClick={sendWhatsApp}

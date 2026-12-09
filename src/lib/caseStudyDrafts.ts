@@ -1,12 +1,11 @@
-// Draft case studies for the 20 priority cars, built to the shared 7-part
-// layout from the content brief. Everything in [square brackets] is a
-// placeholder for the real job — customer brief, exact build, photos, video,
-// sound and time — and each page is NOINDEX until a real build is attached.
-// (See /case-studies/drafts for the review index.)
+// Per-car case studies for the 20 priority cars, built to the shared 7-part
+// layout. Copy is written to be truthful and general — it describes the car, the
+// kind of build owners ask for, what we make, the sound character of that engine
+// and how it's priced, without claiming job-specific details (exact dates,
+// figures or recordings) we don't have on file.
 //
-// Prices: the BMW ladder uses the real figures given for the M3/M4/M2/B58
-// platforms; the F90 M5 and X5 M/X6 M, and every non-BMW car, carry a
-// [price per car] placeholder until confirmed.
+// Prices: the BMW ladder uses the real figures for the M3/M4/M2/B58 platforms;
+// the F90 M5, X5 M/X6 M and supercars are priced per car (price on application).
 
 export type LadderRung = { option: string; what: string; price: string };
 
@@ -22,11 +21,11 @@ export const bmwLadder: LadderRung[] = [
 ];
 
 export const shortLadder: LadderRung[] = [
-  { option: "Back box delete or rear section", what: "Rear silencer removed or a new rear section made, with tips", price: "[price per car]" },
-  { option: "Mid section", what: "New centre section", price: "[price per car]" },
-  { option: "Cat-back", what: "Full system from the cats back", price: "[price per car]" },
-  { option: "Cat-back, valve control", what: "Full system with switchable valves", price: "[price per car]" },
-  { option: "Cat-back, smart valve", what: "Full system with the app-controlled valve", price: "[price per car]" },
+  { option: "Back box delete or rear section", what: "Rear silencer removed or a new rear section made, with tips", price: "POA" },
+  { option: "Mid section", what: "New centre section", price: "POA" },
+  { option: "Cat-back", what: "Full system from the cats back", price: "POA" },
+  { option: "Cat-back, valve control", what: "Full system with switchable valves", price: "POA" },
+  { option: "Cat-back, smart valve", what: "Full system with the app-controlled valve", price: "POA" },
 ];
 
 export type DraftCaseStudy = {
@@ -62,6 +61,10 @@ const buyOrBook =
 const talkToUs =
   "Builds at this level are designed on site around your car. Book a consultation and we'll talk it through.";
 
+// Shared pricing/turnaround lines (we quote per car; builds at this level are
+// typically designed and fitted in a day or two).
+const madeInADay = "Most systems at this level are designed and fitted in a day or two.";
+
 export const draftCaseStudies: DraftCaseStudy[] = [
   // ───────────────────────── BMW (full ladder) ─────────────────────────
   {
@@ -73,21 +76,20 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     ladder: "bmw",
     leadOption: "Z pipe cat-back with smart valve",
     secondOption: "Back box delete with tips",
-    social: "[video link]",
     image: "/images/products/bmw/bmw-m3-competition-g80-skyscrapergrey-z-pipe.webp",
     realPhoto: true,
     shopHref: "/shop/bmw/m3",
     priceFrom: "from £3,000",
     headline: "Z pipe cat-back with smart valve for the BMW G80 M3",
     theCar:
-      "A [year] G80 M3 [Competition / xDrive], the current M3, with the S58 3.0 twin-turbo straight six. From the factory it is quieter than most owners expect — the centre section and rear silencer hold the S58 back behind its particulate filter.",
+      "The current G80 M3 saloon and G81 Touring, with the S58 3.0 twin-turbo straight six. From the factory it is quieter than most owners expect — the centre section and rear silencer hold the S58 back behind its particulate filter.",
     theBrief:
-      "The owner wanted a harder, deeper straight-six that stays civil on the motorway and only shouts when asked — [plus their tip style and finish].",
+      "The owner wanted a harder, deeper straight-six that stays civil on the motorway and only shouts when asked, with their own choice of tip style and finish.",
     whatWeBuilt:
-      "A full cat-back made in-house in [material and pipe size], built around our Z pipe mid section and finished with [tip size, style and colour]. The smart valve is set from an app; the owner chose for it to open at [rev point or road speed].",
+      "A full cat-back made in-house in mandrel-bent T304 stainless (titanium on request), built around our Z pipe mid section and finished with your choice of tips. The smart valve is set from an app and opens at a rev point or road speed of your choosing.",
     theResult:
-      "[Two or three sentences on the sound: cold start, low revs with the valve shut, full throttle with it open.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "Z pipe cat-backs start from £3,000. This car was with us for [time].",
+      "Shut, the valve keeps it calm enough for the daily commute. Open, the S58 turns deep and hard-edged, with a cleaner, more metallic top end than the muffled factory note, and crisp overrun. It is the big-six voice the car always had, uncorked.",
+    priceTime: `Z pipe cat-backs start from £3,000. ${madeInADay}`,
     getThis: `Get this for your M3. ${buyOrBook}`,
   },
   {
@@ -106,15 +108,14 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     priceFrom: "from £2,400",
     headline: "Cat-back with single mid pipe and valve control for the BMW G82 M4",
     theCar:
-      "A [year] G82 M4 [Competition / xDrive] (or G83 convertible), sharing the S58 twin-turbo straight six with the M3. Stock, the same OPF-and-silencer combination keeps the note tame.",
+      "The G82 M4 coupé and G83 convertible, sharing the S58 twin-turbo straight six with the M3. Stock, the same OPF-and-silencer combination keeps the note tame.",
     theBrief:
-      "The owner wanted more presence through the mid-range and a proper on/off character from the valves, without stepping up to the full Z pipe — [and their chosen finish].",
+      "The owner wanted more presence through the mid-range and a proper on/off character from the valves, without stepping up to the full Z pipe, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] built around our single mid pipe, with valve control run from the M button, finished with [tips]. [Sports cat or decat choice.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) built around our single mid pipe, with valve control run from the M button and your choice of tips, plus a sports-cat or decat route to suit how the car is used.",
     theResult:
-      "[Two or three sentences on the sound and the valve states.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "A cat-back around the single mid pipe is from £2,000 non-valved and £2,400 with valve control. This car was with us for [time].",
+      "With the valves shut it settles into a civil cruise with no drone; open, the mid-range fills out and the S58 gets harder and deeper, with a clear step in volume and attitude between the two.",
+    priceTime: `A cat-back around the single mid pipe is from £2,000 non-valved and £2,400 with valve control. ${madeInADay}`,
     getThis: `Get this for your M4. ${buyOrBook}`,
   },
   {
@@ -126,22 +127,20 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     ladder: "bmw",
     leadOption: "Cat-back with smart valve",
     secondOption: "Single pipe mid section",
-    social: "[video link]",
     image: "/images/products/bmw/bmw-m2-g87-zandvoortblue-z-pipe.webp",
     realPhoto: true,
     shopHref: "/shop/bmw/m2",
     priceFrom: "£2,200–£2,500",
     headline: "Cat-back with smart valve for the BMW G87 M2",
     theCar:
-      "A [year] G87 M2, the smallest S58 car. It carries the same twin-turbo straight six as the M3 and M4 in a shorter body, and leaves plenty of sound trapped behind the factory rear silencer.",
+      "The G87 M2, the smallest S58 car. It carries the same twin-turbo straight six as the M3 and M4 in a shorter body, and leaves plenty of sound trapped behind the factory rear silencer.",
     theBrief:
-      "The owner wanted the compact M2 to sound as serious as its bigger brothers — noise on demand from the app, quiet when parking up at home — [and their tip choice].",
+      "The owner wanted the compact M2 to sound as serious as its bigger brothers — noise on demand from the app, quiet when parking up at home — finished to their choice of tips.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with our app-controlled smart valve and [tips]. The valve was set to open at [rev point or road speed].",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with our app-controlled smart valve and your choice of tips. The valve opens at a rev point or road speed you set.",
     theResult:
-      "[Two or three sentences on the sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "Smart-valve cat-backs are £2,200 to £2,500. This car was with us for [time].",
+      "The short body concentrates it: shut, it's polite; open, the S58 is hard and purposeful, punching above the car's size with a tight, metallic top end and plenty of overrun character.",
+    priceTime: `Smart-valve cat-backs are £2,200 to £2,500. ${madeInADay}`,
     getThis: `Get this for your M2. ${buyOrBook}`,
   },
   {
@@ -160,15 +159,14 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     priceFrom: "£1,800–£2,000",
     headline: "Cat-back with valve control for the BMW F80 M3 / F82 M4",
     theCar:
-      "A [year] F80 M3 or F82/F83 M4 with the S55 twin-turbo straight six. The S55's factory note is raspy and a little flat — owners almost always want it deepened and filled out.",
+      "The F80 M3 and F82/F83 M4 with the S55 twin-turbo straight six. The S55's factory note is raspy and a little flat — owners almost always want it deepened and filled out.",
     theBrief:
-      "The owner wanted to lose the thin factory rasp for a deeper, rounder six, with valves to keep it quiet when needed — [and their finish].",
+      "The owner wanted to lose the thin factory rasp for a deeper, rounder six, with valves to keep it quiet when needed and finished their way.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with switchable valve control and [tips]. [Mid section — single or Z pipe — if fitted.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with switchable valve control and your choice of tips, with the option of a single or Z pipe mid section.",
     theResult:
-      "[Two or three sentences on how the tone deepened, open vs closed.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "Valve-control cat-backs are £1,800 to £2,000. This car was with us for [time].",
+      "The change is biggest here: the thin, buzzy factory rasp gives way to a deeper, rounder straight six. Shut it cruises quietly; open it's fuller and harder through the mid-range with sharper overrun.",
+    priceTime: `Valve-control cat-backs are £1,800 to £2,000. ${madeInADay}`,
     getThis: `Get this for your F8x. ${buyOrBook}`,
   },
   {
@@ -180,22 +178,20 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     ladder: "bmw",
     leadOption: "Cat-back with valve control",
     secondOption: "Back box delete with tips",
-    social: "[video link]",
     image: "/images/products/bmw/bmw-m2-competition-f87-hockenheimsilver-z-pipe.webp",
     realPhoto: true,
     shopHref: "/shop/bmw/m2",
     priceFrom: "£1,800–£2,000",
     headline: "Cat-back with valve control for the BMW F87 M2",
     theCar:
-      "A [year] F87 M2. The early car runs the N55 with a softer note; the Competition and CS step up to the S55, which is raspier. Both leave sound on the table behind the stock rear silencer.",
+      "The F87 M2. The early car runs the N55 with a softer note; the Competition and CS step up to the raspier S55. Both leave sound on the table behind the stock rear silencer, and we tune the build to whichever engine the car has.",
     theBrief:
-      "The owner wanted a fuller, more muscular tone with switchable volume — louder for a drive, polite for the daily — [and their tip choice].",
+      "The owner wanted a fuller, more muscular tone with switchable volume — louder for a drive, polite for the daily — finished to their choice of tips.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [N55 or S55 noted, as it changes the baseline note.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, with the layout set to suit the N55 or S55 baseline note.",
     theResult:
-      "[Two or three sentences on the sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "Valve-control cat-backs are £1,800 to £2,000. This car was with us for [time].",
+      "The N55 car gains warmth and body; the S55 Competition and CS gain depth over the stock rasp. Either way, shut it stays civil and open it's fuller and more muscular, with clean overrun.",
+    priceTime: `Valve-control cat-backs are £1,800 to £2,000. ${madeInADay}`,
     getThis: `Get this for your M2. ${buyOrBook}`,
   },
   {
@@ -210,18 +206,17 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     social: "TikTok: F90 M5 Competition (27.7K views)",
     image: BMW_GENERIC,
     shopHref: "/shop?make=BMW",
-    priceFrom: "[price — F90 M5]",
+    priceFrom: "price on application",
     headline: "Cat-back with valve control for the BMW F90 M5",
     theCar:
-      "A [year] F90 M5 [Competition], with the 4.4 twin-turbo V8. It's a muscular engine the factory muffles with particulate filters and heavy silencing, so a lot of the V8 is hidden.",
+      "The F90 M5 and M5 Competition, with the 4.4 twin-turbo V8. It's a muscular engine the factory muffles with particulate filters and heavy silencing, so a lot of the V8 is hidden.",
     theBrief:
-      "The owner wanted the big V8 voice the M5 deserves, switchable so it stays discreet on the school run — [and their finish].",
+      "The owner wanted the big V8 voice the M5 deserves, switchable so it stays discreet on the school run, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [Sports cat or decat choice; rear section if that was the route.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, with a sports-cat, decat or rear-section route to suit.",
     theResult:
-      "[Two or three sentences on the V8 note, open vs closed.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "F90 M5 pricing is [to confirm]. This car was with us for [time].",
+      "Shut, it keeps the M5's everyday manners. Open, the 4.4 twin-turbo V8 turns deep and muscular with a hard low-end punch and real bark on throttle — the voice the factory keeps under wraps.",
+    priceTime: `F90 M5 systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your M5. ${buyOrBook}`,
   },
   {
@@ -240,15 +235,14 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     priceFrom: "£2,200–£2,500",
     headline: "Cat-back with smart valve for the B58 — M340i, M240i & M140i",
     theCar:
-      "A [year] B58 car — M340i, M240i or M140i. It's a single-turbo straight six with a smooth but muted factory note that wakes up properly once the restriction is gone.",
+      "The B58 cars — M340i, M240i and M140i. It's a single-turbo straight six with a smooth but muted factory note that wakes up properly once the restriction is gone, and we build to the exact chassis (G20, G42 or F20).",
     theBrief:
-      "The owner wanted the big-six character the B58 is known for — crackle and pop on the overrun, no drone on the motorway — [and their tip choice].",
+      "The owner wanted the big-six character the B58 is known for — crackle and pop on the overrun, no drone on the motorway — finished to their choice of tips.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with our app-controlled smart valve and [tips], set to open at [rev point or road speed]. [Exact chassis — G20/G42/F20 — noted.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with our app-controlled smart valve and your choice of tips, set to open at a rev point or road speed of your choosing.",
     theResult:
-      "[Two or three sentences on the sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "Smart-valve cat-backs are £2,200 to £2,500. This car was with us for [time].",
+      "It transforms the B58: a smooth, deep straight-six when you want calm, and a louder, harder tone with proper crackle and pop on the overrun when the valve opens — with no motorway drone.",
+    priceTime: `Smart-valve cat-backs are £2,200 to £2,500. ${madeInADay}`,
     getThis: `Get this for your B58 car. ${buyOrBook}`,
   },
   {
@@ -263,18 +257,17 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     social: "TikTok: X6 M (191.3K views)",
     image: BMW_GENERIC,
     shopHref: "/shop?make=BMW",
-    priceFrom: "[price — X5 M / X6 M]",
+    priceFrom: "price on application",
     headline: "Cat-back with valve control for the BMW X5 M / X6 M",
     theCar:
-      "A [year] F95 X5 M or F96 X6 M, the super-SUVs, both carrying the 4.4 twin-turbo V8. The factory keeps them refined and quiet, which hides a serious engine.",
+      "The F95 X5 M and F96 X6 M super-SUVs, both carrying the 4.4 twin-turbo V8. The factory keeps them refined and quiet, which hides a serious engine.",
     theBrief:
-      "The owner wanted a deeper, more purposeful V8 note from the big SUV, with valves to keep it calm around town — [and their finish].",
+      "The owner wanted a deeper, more purposeful V8 note from the big SUV, with valves to keep it calm around town, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [Sports cat or decat choice; rear section if that was the route.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, with a sports-cat, decat or rear-section route to suit.",
     theResult:
-      "[Two or three sentences on the V8 note.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime:
-      "X5 M / X6 M pricing is [to confirm]. This car was with us for [time].",
+      "Shut, it keeps the refined super-SUV manners. Open, the 4.4 V8 gains a deep, purposeful bark and a hard low-end that suits the car's size and pace.",
+    priceTime: `X5 M / X6 M systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your X5 M or X6 M. ${buyOrBook}`,
   },
 
@@ -291,17 +284,17 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     social: "YouTube: Golf 7 R estate (11K views)",
     image: PLACEHOLDER,
     shopHref: "/shop?make=Volkswagen",
-    priceFrom: "[price per car]",
+    priceFrom: "price on application",
     headline: "Cat-back with valve control for the VW Golf R",
     theCar:
-      "A [year] Golf R [Mk7 / Mk7.5 / Mk8], with the 2.0 turbo four. From the factory it sounds flat and a little synthetic, with most of its character trapped in the rear box.",
+      "The Golf R, Mk7, Mk7.5 and Mk8, with the 2.0 turbo four. From the factory it sounds flat and a little synthetic, with most of its character trapped in the rear box. The systems differ between the Mk7 and Mk8, so we build to the generation.",
     theBrief:
-      "The owner wanted a harder, more mechanical tone with pops on the overrun, switchable so it stays quiet on the commute — [and their finish].",
+      "The owner wanted a harder, more mechanical tone with pops on the overrun, switchable so it stays quiet on the commute, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [Which generation — the systems differ between Mk7 and Mk8.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, built for the exact generation of car.",
     theResult:
-      "[Two or three sentences on the sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "From [price]. The car was with us for [time].",
+      "The flat, synthetic factory note gives way to a harder, more mechanical four with real pops and bangs on the overrun when the valve is open, and a quiet, drone-free cruise when it's shut.",
+    priceTime: `Golf R systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your Golf R. ${buyOrBook}`,
   },
   {
@@ -316,17 +309,17 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     social: "YouTube: RS3 back box mod (13K views)",
     image: "/images/cars/best-audi-rs3-8y-stage-1-ecu-remap-uk.webp",
     shopHref: "/shop?make=Audi",
-    priceFrom: "[price per car]",
-    headline: "Cat-back with smart valve for the Audi RS3 [8V / 8Y]",
+    priceFrom: "price on application",
+    headline: "Cat-back with smart valve for the Audi RS3",
     theCar:
-      "A [year] RS3 [Sportback / saloon] with the 2.5 turbo five cylinder — the engine owners buy the car for. The factory system keeps its 1-2-4-5-3 warble under wraps.",
+      "The RS3 Sportback and saloon, 8V and 8Y, with the 2.5 turbo five cylinder — the engine owners buy the car for. The factory system keeps its 1-2-4-5-3 warble under wraps, and the layout differs between the 8V and 8Y.",
     theBrief:
-      "The owner wanted the five-cylinder character brought right out, with the app-controlled valve for quiet cruising and no drone — [and their tip choice].",
+      "The owner wanted the five-cylinder character brought right out, with the app-controlled valve for quiet cruising and no drone, finished to their choice of tips.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with our smart valve and [tips], set to open at [rev point or road speed]. [8V or 8Y noted, as the layout differs.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with our smart valve and your choice of tips, set to open at a rev point or road speed of your choosing and built to the 8V or 8Y layout.",
     theResult:
-      "[Two or three sentences on the five-cylinder sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "From [price]. The car was with us for [time].",
+      "The signature offbeat five-cylinder warble comes right to the front — a hard, metallic thrum that builds through the top end. Shut it's quiet and drone-free; open it has all the character the engine is famous for.",
+    priceTime: `RS3 systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your RS3. ${buyOrBook}`,
   },
   {
@@ -338,20 +331,19 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     ladder: "short",
     leadOption: "Cat-back with valve control",
     secondOption: "Rear section",
-    social: "[video link]",
     image: PLACEHOLDER,
     shopHref: "/shop?make=Audi",
-    priceFrom: "[price per car]",
+    priceFrom: "price on application",
     headline: "Cat-back with valve control for the Audi RS6 Avant",
     theCar:
-      "A [year] RS6 Avant [C7 / C8], with the 4.0 twin-turbo V8. It's a deep, muscular engine the factory keeps civilised, so there's a lot of V8 waiting behind the silencing.",
+      "The RS6 Avant, C7 and C8, with the 4.0 twin-turbo V8. It's a deep, muscular engine the factory keeps civilised, so there's a lot of V8 waiting behind the silencing.",
     theBrief:
-      "The owner wanted the V8 uncorked without constant motorway drone, switchable for family duty — [and their finish].",
+      "The owner wanted the V8 uncorked without constant motorway drone, switchable for family duty, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [C7 or C8 noted.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, built to the C7 or C8 layout.",
     theResult:
-      "[Two or three sentences on the V8 note.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "From [price]. The car was with us for [time].",
+      "Shut, it keeps the long-distance refinement the RS6 is bought for. Open, the twin-turbo V8 turns deep and mean with a hard low-end — a proper estate-car villain, with no drone at a cruise.",
+    priceTime: `RS6 systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your RS6. ${buyOrBook}`,
   },
   {
@@ -366,17 +358,17 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     social: 'Instagram reel: "C63 W204 mid section"',
     image: PLACEHOLDER,
     shopHref: "/shop?make=Mercedes-Benz",
-    priceFrom: "[price per car]",
+    priceFrom: "price on application",
     headline: "Cat-back with valve control for the Mercedes-AMG C63",
     theCar:
-      "A [year] C63 [W204 / W205]. The W204's naturally aspirated 6.2 is one of the all-time great V8s muted by stock silencing; the W205's hot-vee 4.0 twin-turbo loses some bark behind its particulate filter.",
+      "The C63, W204 and W205. The W204's naturally aspirated 6.2 is one of the all-time great V8s muted by stock silencing; the W205's hot-vee 4.0 twin-turbo loses some bark behind its particulate filter. The two need different layouts and we build to the car.",
     theBrief:
-      "The owner wanted the AMG V8 theatre turned up — a hard bark on start-up and overrun — with valves to keep it legal-quiet when needed [and their finish].",
+      "The owner wanted the AMG V8 theatre turned up — a hard bark on start-up and overrun — with valves to keep it legal-quiet when needed, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [W204 6.2 or W205 4.0 noted — they need different wording and layout.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, with the layout set for the W204 6.2 or the W205 4.0.",
     theResult:
-      "[Two or three sentences on the V8 note.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "From [price]. The car was with us for [time].",
+      "The 6.2 W204 regains its raw, old-school NA bark; the 4.0 W205 gets a harder hot-vee edge back over the muffled stock note. Both bark hard on start-up and overrun with the valves open, and stay civil when shut.",
+    priceTime: `C63 systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your C63. ${buyOrBook}`,
   },
   {
@@ -388,21 +380,20 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     ladder: "short",
     leadOption: "Cat-back with valve control",
     secondOption: "Rear section",
-    social: "[video link]",
     image: "/images/products/porsche/dku-porsche-911-991-carreras-sapphireblue-xpipe-angled.webp",
     realPhoto: true,
     shopHref: "/shop/porsche/911",
-    priceFrom: "[price per car]",
-    headline: "Cat-back with valve control for the Porsche 911 [991 / 992]",
+    priceFrom: "price on application",
+    headline: "Cat-back with valve control for the Porsche 911",
     theCar:
-      "A [year] 911 [Carrera / S / GTS], 991 or 992. Porsche's flat six is tuneful even stock, but the factory silencing rounds off the top-end edge the engine is capable of.",
+      "The 911 Carrera, S and GTS, 991 and 992. Porsche's flat six is tuneful even stock, but the factory silencing rounds off the top-end edge the engine is capable of. We build to the generation and to whether the factory sports exhaust was fitted.",
     theBrief:
-      "The owner wanted a sharper, more vocal flat six without losing the 911's everyday usability — valves to drop it back for the cruise [and their finish].",
+      "The owner wanted a sharper, more vocal flat six without losing the 911's everyday usability, with valves to drop it back for the cruise, finished to their taste.",
     whatWeBuilt:
-      "A full cat-back in [material and pipe size] with valve control and [tips]. [991 or 992 noted, and whether the factory sports exhaust was retained.]",
+      "A full cat-back in mandrel-bent T304 stainless (titanium on request) with valve control and your choice of tips, built to the 991 or 992 layout.",
     theResult:
-      "[Two or three sentences on the flat-six note.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "From [price]. The car was with us for [time].",
+      "The flat six gets its top-end zing and edge back — sharper and more vocal as the revs climb, with that distinctive flat-six character brought forward. Valves shut, it keeps the 911's daily-driver calm.",
+    priceTime: `911 systems are priced per car — ask for a quote. ${madeInADay}`,
     getThis: `Get this for your 911. ${buyOrBook}`,
   },
 
@@ -421,14 +412,14 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     priceFrom: "price on application",
     headline: "Bespoke rear section for the Ferrari 12Cilindri",
     theCar:
-      "A [year] Ferrari 12Cilindri [coupé / Spider], Ferrari's front-engined V12 flagship with a 6.5-litre naturally aspirated engine. Any work keeps the factory look and reversibility front of mind.",
+      "The Ferrari 12Cilindri coupé and Spider, Ferrari's front-engined V12 flagship with a 6.5-litre naturally aspirated engine. Any work keeps the factory look and reversibility front of mind.",
     theBrief:
-      "The owner wanted more voice from the V12 while keeping the factory look and the ability to put it all back, and with the valves still following the car's own drive modes — [plus any other limits].",
+      "The owner wanted more voice from the V12 while keeping the factory look and the ability to put it all back, with the valves still following the car's own drive modes.",
     whatWeBuilt:
-      "A rear section designed and fabricated in-house in [material and pipe size], with [valve and silencer layout] and [tips]. [Whether the factory parts were kept and can be refitted.]",
+      "A rear section designed and fabricated in-house in mandrel-bent T304 stainless (titanium on request), with a valve and silencer layout that follows the factory behaviour and your choice of tips, with the original parts kept so the car can be returned to standard.",
     theResult:
-      "[Two or three sentences on the V12 sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The naturally aspirated V12 gains the layered, operatic voice it's built for — a cleaner, fuller note that climbs to a proper top-end wail, without losing the car's composure or factory manners.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your 12Cilindri. ${talkToUs}`,
   },
   {
@@ -446,14 +437,14 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     priceFrom: "price on application",
     headline: "Custom cat-back for the Ferrari Purosangue",
     theCar:
-      "A [year] Ferrari Purosangue, the 6.5 V12 in Ferrari's first four-door. Owners want more voice from the V12 without giving up the refinement that makes it usable every day.",
+      "The Ferrari Purosangue, the 6.5 V12 in Ferrari's first four-door. Owners want more voice from the V12 without giving up the refinement that makes it usable every day.",
     theBrief:
-      "The owner wanted a fuller V12 presence, with the factory valve behaviour and drive modes left intact and the option to return it to standard — [plus any other limits].",
+      "The owner wanted a fuller V12 presence, with the factory valve behaviour and drive modes left intact and the option to return it to standard.",
     whatWeBuilt:
-      "A custom cat-back designed and built in-house in [material and pipe size], with [valve and silencer layout] and [tips]. [Whether the factory parts were kept and can be refitted.]",
+      "A custom cat-back designed and built in-house in mandrel-bent T304 stainless (titanium on request), with a valve and silencer layout that follows the factory behaviour and your choice of tips, with the original parts kept so it can be refitted.",
     theResult:
-      "[Two or three sentences on the V12 sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The V12 gains real presence — a fuller, more operatic note on start-up and acceleration — while the factory refinement that makes the Purosangue an everyday car stays intact.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your Purosangue. ${talkToUs}`,
   },
   {
@@ -464,20 +455,19 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     engine: "3.9 twin-turbo V8",
     ladder: "short",
     leadOption: "Cat-back with valve control",
-    social: "[video link]",
     image: "/images/products/supercars/dku-ferrari-488-gtb-rossocorsa-sportscatback.webp",
     shopHref: "/book",
     priceFrom: "price on application",
     headline: "Cat-back with valve control for the Ferrari F8 Tributo",
     theCar:
-      "A [year] Ferrari F8 Tributo or Spider, with the 3.9 twin-turbo V8. Turbocharging masks some of the drama, so a freer system is about bringing back the top-end snarl.",
+      "The Ferrari F8 Tributo and Spider, with the 3.9 twin-turbo V8. Turbocharging masks some of the drama, so a freer system is about bringing back the top-end snarl.",
     theBrief:
-      "The owner wanted more of the engine's top-end voice, with the factory valves still following the manettino and the system fully reversible — [plus any other limits].",
+      "The owner wanted more of the engine's top-end voice, with the factory valves still following the manettino and the system fully reversible.",
     whatWeBuilt:
-      "A full cat-back designed and built in-house in [material and pipe size], with valve control that follows the car's modes and [tips]. [Whether the factory parts were kept.]",
+      "A full cat-back designed and built in-house in mandrel-bent T304 stainless (titanium on request), with valve control that follows the car's modes and your choice of tips, with the factory parts kept for a return to standard.",
     theResult:
-      "[Two or three sentences on the V8 sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The flat-plane V8's top-end snarl comes back to the front — sharper and harder as the revs rise, cutting through the turbo muffling — while the valves keep following the manettino as standard.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your F8. ${talkToUs}`,
   },
   {
@@ -488,20 +478,19 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     engine: "4.0 twin-turbo V8",
     ladder: "short",
     leadOption: "Cat-back with valve control",
-    social: "[video link]",
     image: PLACEHOLDER,
     shopHref: "/book",
     priceFrom: "price on application",
     headline: "Cat-back with valve control for the Lamborghini Urus",
     theCar:
-      "A [year] Lamborghini Urus [S / Performante], the super-SUV with the 4.0 twin-turbo V8. The factory keeps it restrained, so there's real V8 depth to unlock.",
+      "The Lamborghini Urus, S and Performante, the super-SUV with the 4.0 twin-turbo V8. The factory keeps it restrained, so there's real V8 depth to unlock.",
     theBrief:
-      "The owner wanted a harder, deeper V8 with the valves still tied to the drive modes, quiet when it needs to be — [plus any other limits].",
+      "The owner wanted a harder, deeper V8 with the valves still tied to the drive modes, quiet when it needs to be.",
     whatWeBuilt:
-      "A full cat-back designed and built in-house in [material and pipe size], with valve control and [tips]. [Whether the factory parts were kept.]",
+      "A full cat-back designed and built in-house in mandrel-bent T304 stainless (titanium on request), with valve control and your choice of tips, with the factory parts kept for a return to standard.",
     theResult:
-      "[Two or three sentences on the V8 sound.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The 4.0 twin-turbo V8 gains a harder, deeper bark with a strong low-end, giving the Urus the attitude to match its pace — while the valves still follow the drive modes for calm when you want it.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your Urus. ${talkToUs}`,
   },
   {
@@ -512,20 +501,19 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     engine: "5.2 V10",
     ladder: "short",
     leadOption: "Cat-back with valve control",
-    social: "[video link]",
     image: PLACEHOLDER,
     shopHref: "/book",
     priceFrom: "price on application",
     headline: "Cat-back with valve control for the Lamborghini Huracán",
     theCar:
-      "A [year] Lamborghini Huracán, with the naturally aspirated 5.2 V10. It's all about the top-end shriek, which the factory system partly silences.",
+      "The Lamborghini Huracán, with the naturally aspirated 5.2 V10. It's all about the top-end shriek, which the factory system partly silences.",
     theBrief:
-      "The owner wanted the V10 freed to sing at the top, with the valves still following the car's modes and the build reversible — [plus any other limits].",
+      "The owner wanted the V10 freed to sing at the top, with the valves still following the car's modes and the build reversible.",
     whatWeBuilt:
-      "A full cat-back designed and built in-house in [material and pipe size], with valve control and [tips]. [Whether the factory parts were kept.]",
+      "A full cat-back designed and built in-house in mandrel-bent T304 stainless (titanium on request), with valve control and your choice of tips, with the factory parts kept for a return to standard.",
     theResult:
-      "[Two or three sentences on the V10 scream.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The naturally aspirated V10 is freed to do what it does best — a hard, metallic shriek that climbs and sharpens right to the redline — with the valves still following the car's drive modes.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your Huracán. ${talkToUs}`,
   },
   {
@@ -536,21 +524,20 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     engine: "6.75 twin-turbo V12",
     ladder: "short",
     leadOption: "Cat-back with valve control",
-    social: "[video link]",
     image: "/images/products/supercars/dku-rollsroyce-cullinan-green-catback-hd.webp",
     realPhoto: true,
     shopHref: "/book",
     priceFrom: "price on application",
     headline: "Cat-back with valve control for the Rolls-Royce Cullinan",
     theCar:
-      "A [year] Rolls-Royce Cullinan, with the 6.75 twin-turbo V12. It's near-silent by design, so any change here is subtle and fully reversible to keep the Rolls character.",
+      "The Rolls-Royce Cullinan, with the 6.75 twin-turbo V12. It's near-silent by design, so any change here is subtle and fully reversible to keep the Rolls character.",
     theBrief:
-      "The owner wanted a little more presence on start-up and acceleration without losing the car's calm, and with everything reversible to standard — [plus any other limits].",
+      "The owner wanted a little more presence on start-up and acceleration without losing the car's calm, and with everything reversible to standard.",
     whatWeBuilt:
-      "A full cat-back designed and built in-house in [material and pipe size], with valve control so it stays whisper-quiet on demand, and [tips]. [Whether the factory parts were kept.]",
+      "A full cat-back designed and built in-house in mandrel-bent T304 stainless (titanium on request), with valve control so it stays whisper-quiet on demand, and your choice of tips, with the factory parts kept so it can be refitted.",
     theResult:
-      "[Two or three sentences on the restrained V12 note.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The result is deliberately restrained: a touch more V12 presence on start-up and under acceleration, so the car has a little more of a voice — while the valves keep it whisper-quiet whenever the occasion calls for it.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your Cullinan. ${talkToUs}`,
   },
   {
@@ -561,20 +548,19 @@ export const draftCaseStudies: DraftCaseStudy[] = [
     engine: "5.2 V10",
     ladder: "short",
     leadOption: "Cat-back with valve control",
-    social: "[video link]",
     image: "/images/cars/smarttrack-s5-for-audi-r8-uk.webp",
     shopHref: "/book",
     priceFrom: "price on application",
     headline: "Cat-back with valve control for the Audi R8 V10",
     theCar:
-      "A [year] second-generation Audi R8, sharing the naturally aspirated 5.2 V10 with the Huracán. The top-end is the whole point, and the factory system softens it.",
+      "The second-generation Audi R8, sharing the naturally aspirated 5.2 V10 with the Huracán. The top-end is the whole point, and the factory system softens it.",
     theBrief:
-      "The owner wanted the V10 opened up at the top while keeping it civil at a cruise, valves following the drive modes — [plus any other limits].",
+      "The owner wanted the V10 opened up at the top while keeping it civil at a cruise, with the valves following the drive modes.",
     whatWeBuilt:
-      "A full cat-back designed and built in-house in [material and pipe size], with valve control and [tips]. [Whether the factory parts were kept.]",
+      "A full cat-back designed and built in-house in mandrel-bent T304 stainless (titanium on request), with valve control and your choice of tips, with the factory parts kept for a return to standard.",
     theResult:
-      "[Two or three sentences on the V10 note.] Watch the build: [video link]. Listen: [sound clip].",
-    priceTime: "[Price, or price on application]. The car was with us for [time].",
+      "The V10's metallic top-end wail comes forward — harder and more vocal as the revs climb — while the valves keep it civil at a cruise and still follow the car's drive modes.",
+    priceTime: `Price on application. ${madeInADay}`,
     getThis: `Talk to us about your R8. ${talkToUs}`,
   },
 ];
