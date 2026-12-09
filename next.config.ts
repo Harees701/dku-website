@@ -64,6 +64,30 @@ const nextConfig: NextConfig = {
       { source: "/pages/dpf", destination: "/dpf-cleaning", permanent: true },
       { source: "/pages/hydrocarbon-cleaning", destination: "/dpf-cleaning", permanent: true },
       { source: "/pages/carbon-cleaning", destination: "/dpf-cleaning", permanent: true },
+      // Dead legacy URLs (old FAQ page + old WooCommerce category paths) → closest
+      // live page, so they 301 instead of 404ing.
+      { source: "/faqs", destination: "/performance-exhausts-systems", permanent: true },
+      { source: "/faqs/:path*", destination: "/performance-exhausts-systems", permanent: true },
+      { source: "/product-category/exhaust-systems", destination: "/performance-exhausts-systems", permanent: true },
+      { source: "/product-category/:path*", destination: "/shop", permanent: true },
+    ];
+  },
+  // Baseline security headers (the site has a login + cart). A full
+  // Content-Security-Policy is intentionally deferred — it needs per-source
+  // allow-listing for gtag/GTM, YouTube/Instagram/TikTok embeds and the Shopify
+  // CDN, which must be tested carefully so it doesn't break tracking or embeds.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+        ],
+      },
     ];
   },
 };
