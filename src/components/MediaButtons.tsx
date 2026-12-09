@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Play, Instagram, TikTok, Close } from "./icons";
 import type { CarMedia } from "@/lib/soundClip";
 
@@ -37,7 +38,14 @@ export default function MediaButtons({
     if (!playing) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlaying(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Lock background scroll while the player is open so the page (and its autoplay
+    // hero video / auto-advancing carousels) can't move behind the overlay.
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [playing]);
 
   const embeds: Record<Kind, string | null> = {
@@ -91,17 +99,18 @@ export default function MediaButtons({
         )}
       </div>
 
-      {playing && src && (
-        <div
-          role="dialog"
-          aria-label={`${carName} ${label[playing]}`}
-          onClick={() => setPlaying(null)}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-        >
+      {playing && src && typeof document !== "undefined" &&
+        createPortal(
           <div
-            className={`relative w-full ${playing === "yt" ? "max-w-3xl" : "max-w-[400px]"}`}
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-label={`${carName} ${label[playing]}`}
+            onClick={() => setPlaying(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
           >
+            <div
+              className={`relative w-full ${playing === "yt" ? "max-w-3xl" : "max-w-[400px]"}`}
+              onClick={(e) => e.stopPropagation()}
+            >
             <button
               type="button"
               onClick={() => setPlaying(null)}
@@ -139,7 +148,8 @@ export default function MediaButtons({
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
