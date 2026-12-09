@@ -6,18 +6,18 @@ import Newsletter from "@/components/Newsletter";
 import { Section } from "@/components/ui";
 import { ArrowRight } from "@/components/icons";
 import { pageMeta } from "@/lib/meta";
-import { caseStudies } from "@/lib/caseStudies";
+import { draftCaseStudies } from "@/lib/caseStudyDrafts";
 
 export const metadata = pageMeta({
-  title: "Case Studies",
+  title: "Case Studies — Custom Exhaust Builds",
   description:
-    "Real DKU Performance exhaust builds — see the work we did, the systems we fitted and the results, across BMW M, Porsche, Ferrari, McLaren and more.",
+    "Real DKU Performance exhaust builds — the systems we build for BMW M, Audi RS, Mercedes-AMG, Porsche, Ferrari, Lamborghini and more. Each build broken down: the car, the brief, what we built, the result and the price.",
   keywords: [
     "DKU Performance case studies",
     "custom exhaust builds",
-    "BMW exhaust build",
-    "Porsche exhaust build",
-    "exhaust before and after",
+    "BMW M exhaust build",
+    "supercar exhaust build",
+    "exhaust build examples",
   ],
   path: "/case-studies",
 });
@@ -33,53 +33,48 @@ export default function CaseStudiesPage() {
             Case <span className="text-accent">Studies</span>
           </>
         }
-        sub="Real cars, real systems, real results. A look at builds that have come through our Walsall and Cardiff workshops — the work we did and how they turned out."
+        sub="Real cars, real systems, real results. Each build broken down — the car, the brief, what we built and how it turned out — from our Walsall and Cardiff workshops."
       />
 
       <Section className="py-16 md:py-24">
-        <div className="grid gap-8 md:grid-cols-2">
-          {caseStudies.map((c) => (
-            <article
-              key={c.car}
-              className="group flex flex-col overflow-hidden rounded-none border border-border bg-surface transition hover:border-accent/50"
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {draftCaseStudies.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/case-studies/${c.slug}`}
+              className="group flex flex-col overflow-hidden rounded-none border border-border bg-surface transition hover:-translate-y-1 hover:border-accent/50"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={c.image}
-                  alt={`${c.car} — DKU exhaust build`}
+                  alt={`${c.car} — DKU custom exhaust build`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  {c.badge}
+                <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-white">
+                  {c.category}
                 </span>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-1 pt-6 text-[0.6rem] uppercase tracking-wider text-white/50">
-                  Image for illustration purposes only
-                </span>
+                {!c.realPhoto && (
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-1 pt-6 text-[0.55rem] uppercase tracking-wider text-white/50">
+                    Image for illustration purposes only
+                  </span>
+                )}
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
-                <h2 className="font-display text-2xl uppercase leading-tight text-foreground">
+              <div className="flex flex-1 flex-col p-5">
+                <h2 className="font-display text-lg uppercase leading-tight text-foreground">
                   {c.car}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-muted">
-                  <span className="font-semibold text-foreground">The build — </span>
-                  {c.work}
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  {c.headline}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  <span className="font-semibold text-foreground">The result — </span>
-                  {c.result}
-                </p>
-                <Link
-                  href={c.href}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-accent transition hover:gap-2.5"
-                >
-                  {c.href.startsWith("/shop/") ? "View options & pricing" : "Enquire about yours"}
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-accent transition group-hover:gap-2.5">
+                  Read the build
                   <ArrowRight width={15} height={15} />
-                </Link>
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 

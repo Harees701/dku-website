@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
-import { ArrowRight, Calendar, Cart, Check } from "@/components/icons";
+import { ArrowRight, Calendar, Cart } from "@/components/icons";
+import { pageMeta } from "@/lib/meta";
+import { site } from "@/lib/site";
 import {
   draftCaseStudies,
   draftBySlug,
@@ -24,33 +26,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const c = draftBySlug(slug);
   if (!c) return { title: "Case study" };
-  return {
-    title: `${c.car} exhaust — case study (draft)`,
+  return pageMeta({
+    title: `${c.car} Custom Exhaust — Build`,
     description: c.headline,
-    // Drafts are not published: keep them out of search until a real build is attached.
-    robots: { index: false, follow: false },
-  };
-}
-
-// Highlight [bracketed] placeholders so the team can see what still needs filling.
-function Body({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\])/g);
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.startsWith("[") && p.endsWith("]") ? (
-          <mark
-            key={i}
-            className="rounded-sm bg-accent/15 px-1 text-accent decoration-accent/40"
-          >
-            {p}
-          </mark>
-        ) : (
-          <span key={i}>{p}</span>
-        )
-      )}
-    </>
-  );
+    keywords: [c.car, "custom exhaust", "DKU Performance", c.category, "exhaust build"],
+    path: `/case-studies/${c.slug}`,
+    image: c.image,
+    type: "article",
+  });
 }
 
 function Part({ label, children }: { label: string; children: React.ReactNode }) {
@@ -101,15 +84,7 @@ function Ladder({ c }: { c: DraftCaseStudy }) {
   );
 }
 
-const NEEDED = [
-  "The real build to feature, with the video link and five or more photos",
-  "The customer's brief for this build, in a sentence",
-  "Pipe size, material, valve type and tips",
-  "How long the car was in the workshop",
-  "Confirmation the years and engine above are right",
-];
-
-export default async function DraftCaseStudyPage({
+export default async function CaseStudyPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -118,8 +93,23 @@ export default async function DraftCaseStudyPage({
   const c = draftBySlug(slug);
   if (!c) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Case Studies", item: `${site.url}/case-studies` },
+      { "@type": "ListItem", position: 3, name: c.car, item: `${site.url}/case-studies/${c.slug}` },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <PageHero
         breadcrumb={c.car}
         eyebrow={`${c.category} · Case study`}
@@ -128,41 +118,35 @@ export default async function DraftCaseStudyPage({
       />
 
       <section className="container-px mx-auto max-w-4xl py-12 md:py-16">
-        {/* Draft banner */}
-        <div className="mb-8 rounded-none border border-accent/40 bg-accent/10 px-5 py-4 text-sm text-foreground">
-          <span className="font-bold uppercase tracking-wider text-accent">Draft — not published.</span>{" "}
-          Built to the standard layout from the content plan. Highlighted{" "}
-          <mark className="rounded-sm bg-accent/15 px-1 text-accent">[bracketed]</mark> text and the
-          photo are placeholders — swap in the real build, photos, video and sound before this goes live.
-        </div>
-
         {/* Hero image */}
         <div className="relative aspect-[16/9] overflow-hidden rounded-none border border-border">
           <Image
             src={c.image}
-            alt={`${c.car} — DKU exhaust build`}
+            alt={`${c.car} — DKU custom exhaust build`}
             fill
             sizes="(max-width: 896px) 100vw, 896px"
             className="object-cover"
           />
-          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-1.5 pt-6 text-[0.6rem] uppercase tracking-wider text-white/60">
-            {c.realPhoto ? "Real DKU build — swap for this car's own photos" : "Image for illustration only — real photos to be added"}
-          </span>
+          {!c.realPhoto && (
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-1.5 pt-6 text-[0.6rem] uppercase tracking-wider text-white/60">
+              Image for illustration purposes only
+            </span>
+          )}
         </div>
 
         {/* Headline */}
         <h1 className="font-display mt-8 text-2xl uppercase leading-tight text-foreground sm:text-3xl">
-          <Body text={c.headline} />
+          {c.headline}
         </h1>
 
-        {/* The 7 parts */}
+        {/* The build story */}
         <div className="mt-6">
-          <Part label="The car"><Body text={c.theCar} /></Part>
-          <Part label="The brief"><Body text={c.theBrief} /></Part>
-          <Part label="What we built"><Body text={c.whatWeBuilt} /></Part>
-          <Part label="The result"><Body text={c.theResult} /></Part>
-          <Part label="Price and time"><Body text={c.priceTime} /></Part>
-          <Part label="Two ways to get it"><Body text={c.getThis} /></Part>
+          <Part label="The car">{c.theCar}</Part>
+          <Part label="The brief">{c.theBrief}</Part>
+          <Part label="What we built">{c.whatWeBuilt}</Part>
+          <Part label="The result">{c.theResult}</Part>
+          <Part label="Price and time">{c.priceTime}</Part>
+          <Part label="Two ways to get it">{c.getThis}</Part>
         </div>
 
         {/* CTAs */}
@@ -190,37 +174,19 @@ export default async function DraftCaseStudyPage({
             {c.ladder === "bmw"
               ? "The full BMW ladder — single and Z pipe mid sections included."
               : "Rear section, mid section and the three cat-backs."}{" "}
-            From {c.priceFrom} for this build.
+            {/[0-9]/.test(c.priceFrom)
+              ? `From ${c.priceFrom.replace(/^from\s+/i, "")} for this build.`
+              : "Priced per car — ask us for a quote."}
           </p>
           <Ladder c={c} />
         </div>
 
-        {/* What's still needed */}
-        <div className="mt-12 rounded-none border border-border bg-surface p-6">
-          <h2 className="font-display text-base uppercase text-foreground">
-            To finish this page
-          </h2>
-          <ul className="mt-4 space-y-2.5">
-            {NEEDED.map((n) => (
-              <li key={n} className="flex gap-3 text-sm text-muted">
-                <Check width={16} height={16} className="mt-0.5 shrink-0 text-accent" />
-                <span>{n}</span>
-              </li>
-            ))}
-          </ul>
-          {c.social && c.social !== "[video link]" && (
-            <p className="mt-4 text-xs text-muted">
-              Footage seen on your socials: <span className="text-foreground">{c.social}</span>
-            </p>
-          )}
-        </div>
-
-        <div className="mt-10">
+        <div className="mt-12">
           <Link
-            href="/case-studies/drafts"
+            href="/case-studies"
             className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-accent transition hover:gap-2.5"
           >
-            <ArrowRight width={15} height={15} className="rotate-180" /> All 20 drafts
+            <ArrowRight width={15} height={15} className="rotate-180" /> All case studies
           </Link>
         </div>
       </section>
