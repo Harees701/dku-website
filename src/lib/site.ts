@@ -67,9 +67,6 @@ export const primaryNav: NavItem[] = [
   {
     label: "Services",
     children: [
-      { label: "Vehicle Security", href: "/vehicle-security" },
-      { label: "ECU Remapping", href: "/ecu-remapping" },
-      { label: "DPF Cleaning", href: "/dpf-cleaning" },
       { label: "Dashcams", href: "/dashcams" },
       { label: "Finance", href: "/finance" },
     ],
@@ -122,42 +119,6 @@ export const services: Service[] = [
       "Cat-back, turbo-back & valved",
       "Custom tips & sound tuning",
     ],
-  },
-  {
-    slug: "ecu-remapping",
-    title: "ECU Remapping",
-    cardTitle: "ECU REMAPPING",
-    short: "Stage 1–3 custom tuning",
-    blurb:
-      "Custom-dialled maps for more power, sharper response and better economy — developed on our rolling road, not generic files.",
-    href: "/ecu-remapping",
-    accent: "from-sky-500/30 via-blue-700/20 to-transparent",
-    image: "/images/ui/services-img-2.jpg",
-    highlights: ["Stage 1, 2 & 3", "Economy & EGR maps", "Dyno-verified gains"],
-  },
-  {
-    slug: "vehicle-security",
-    title: "Autowatch Ghost II & Tracking",
-    cardTitle: "AUTOWATCH GHOST - II CANBUS IMMOBILISER",
-    short: "CAN-bus immobiliser & GPS",
-    blurb:
-      "Autowatch Ghost II CAN-bus immobilisers and SmartTrack GPS tracking — Thatcham-recognised protection against theft and key cloning.",
-    href: "/vehicle-security",
-    accent: "from-violet-500/30 via-purple-700/20 to-transparent",
-    image: "/images/ui/ghost-immobiliser-service-card.webp",
-    highlights: ["Ghost II immobiliser", "SmartTrack GPS", "Insurance approved"],
-  },
-  {
-    slug: "dpf-cleaning",
-    title: "DPF & Hydrocarbon Cleaning",
-    cardTitle: "HYDRO CARBON CLEANING",
-    short: "Restore flow & performance",
-    blurb:
-      "Machine DPF cleaning and hydrocarbon engine decarbonising to clear blockages, cut emissions and bring lost performance back.",
-    href: "/dpf-cleaning",
-    accent: "from-emerald-500/30 via-green-700/20 to-transparent",
-    image: "/images/ui/services-img-3.jpg",
-    highlights: ["DPF flush & bake", "Hydrocarbon decarbon", "Diesel specialists"],
   },
   {
     slug: "dashcams",

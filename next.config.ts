@@ -55,15 +55,24 @@ const nextConfig: NextConfig = {
       // Blog posts moved from Shopify /blogs/news/* to /news/*
       { source: "/blogs/news/:slug", destination: "/news/:slug", permanent: true },
       { source: "/blogs/:blog/:slug", destination: "/news/:slug", permanent: true },
-      // ECU remapping
-      { source: "/pages/ecu-remapping", destination: "/ecu-remapping", permanent: true },
-      { source: "/pages/remapping", destination: "/ecu-remapping", permanent: true },
-      { source: "/pages/ecu-remap", destination: "/ecu-remapping", permanent: true },
-      // DPF / carbon cleaning
-      { source: "/pages/dpf-cleaning", destination: "/dpf-cleaning", permanent: true },
-      { source: "/pages/dpf", destination: "/dpf-cleaning", permanent: true },
-      { source: "/pages/hydrocarbon-cleaning", destination: "/dpf-cleaning", permanent: true },
-      { source: "/pages/carbon-cleaning", destination: "/dpf-cleaning", permanent: true },
+      // Removed services (ECU remapping, DPF/carbon cleaning, vehicle security /
+      // Ghost / SmarTrack) → homepage, so old links, bookmarks and any ad landings
+      // don't 404.
+      { source: "/ecu-remapping", destination: "/", permanent: true },
+      { source: "/pages/ecu-remapping", destination: "/", permanent: true },
+      { source: "/pages/remapping", destination: "/", permanent: true },
+      { source: "/pages/ecu-remap", destination: "/", permanent: true },
+      { source: "/dpf-cleaning", destination: "/", permanent: true },
+      { source: "/pages/dpf-cleaning", destination: "/", permanent: true },
+      { source: "/pages/dpf", destination: "/", permanent: true },
+      { source: "/pages/hydrocarbon-cleaning", destination: "/", permanent: true },
+      { source: "/pages/carbon-cleaning", destination: "/", permanent: true },
+      { source: "/vehicle-security", destination: "/", permanent: true },
+      { source: "/ghost-immobiliser", destination: "/", permanent: true },
+      { source: "/smart-track", destination: "/", permanent: true },
+      { source: "/pages/vehicle-security", destination: "/", permanent: true },
+      { source: "/pages/ghost-immobiliser", destination: "/", permanent: true },
+      { source: "/pages/smartrack", destination: "/", permanent: true },
       // Dead legacy URLs (old FAQ page + old WooCommerce category paths) → closest
       // live page, so they 301 instead of 404ing.
       { source: "/faqs", destination: "/performance-exhausts-systems", permanent: true },

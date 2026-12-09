@@ -110,9 +110,6 @@ export const branches: Branch[] = [
     ],
     serviceSlugs: [
       "exhaust-systems",
-      "ecu-remapping",
-      "dpf-cleaning",
-      "vehicle-security",
       "dashcams",
     ],
     builds: [

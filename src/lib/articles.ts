@@ -56,7 +56,6 @@ export const articleBodies: Record<string, Block[]> = {
     { h: "How Much Power Does Each Add?" },
     {
       p: "On a naturally-aspirated car the gains from any exhaust are usually modest on their own; the main reward is sound and throttle response. On a turbocharged car, a downpipe or turbo-back can free up meaningful power, and the gains grow further when the exhaust is paired with an ECU remap tuned to suit it.",
-      link: { href: "/ecu-remapping", text: "Learn about pairing your exhaust with a remap →" },
     },
     { h: "Which Is Right for You?" },
     {
@@ -113,7 +112,6 @@ export const articleBodies: Record<string, Block[]> = {
     { h: "Why an Exhaust and Remap Work Best Together" },
     {
       p: "An exhaust improves how the engine breathes; a remap tells the engine how to use that improvement. Fit a freer-flowing exhaust and then remap the ECU to suit, and you unlock far more than either change on its own — more power, cleaner delivery and the fuelling optimised around the new hardware. This is why we usually recommend doing both at the same time.",
-      link: { href: "/ecu-remapping", text: "See our in-house ECU remapping →" },
     },
     { h: "Honest Numbers, Measured Properly" },
     {
