@@ -20,11 +20,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
   const [loading, setLoading] = useState(true);
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
-  const [code, setCode] = useState("");
-  const [body, setBody] = useState("");
-  const [material, setMaterial] = useState("");
   const [variant, setVariant] = useState("");
   const [years, setYears] = useState("");
+  const [engine, setEngine] = useState("");
   const [type, setType] = useState("");
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(PAGE);
@@ -44,11 +42,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
     setModel(searchParams.get("model") ?? "");
     setQ(searchParams.get("q") ?? "");
     setType(searchParams.get("type") ?? "");
-    setCode(searchParams.get("code") ?? "");
-    setBody(searchParams.get("body") ?? "");
-    setMaterial(searchParams.get("material") ?? "");
     setVariant(searchParams.get("variant") ?? "");
     setYears(searchParams.get("years") ?? "");
+    setEngine(searchParams.get("engine") ?? "");
   }, [searchParams]);
 
   useEffect(() => {
@@ -62,36 +58,6 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
   }, []);
 
   const models = make ? (makesModels as Record<string, string[]>)[make] || [] : [];
-
-  const codeOptions = useMemo(() => {
-    const set = new Set<string>();
-    for (const r of rows) {
-      if (make && r[0] !== make) continue;
-      if (model && r[1] !== model) continue;
-      if (r[7]) set.add(r[7]);
-    }
-    return [...set].sort();
-  }, [rows, make, model]);
-
-  const bodyOptions = useMemo(() => {
-    const set = new Set<string>();
-    for (const r of rows) {
-      if (make && r[0] !== make) continue;
-      if (model && r[1] !== model) continue;
-      if (r[6]) set.add(r[6]);
-    }
-    return [...set].sort();
-  }, [rows, make, model]);
-
-  const materialOptions = useMemo(() => {
-    const set = new Set<string>();
-    for (const r of rows) {
-      if (make && r[0] !== make) continue;
-      if (model && r[1] !== model) continue;
-      if (r[8]) set.add(r[8]);
-    }
-    return [...set].sort();
-  }, [rows, make, model]);
 
   const variantOptions = useMemo(() => {
     if (!make) return [];
@@ -116,6 +82,18 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
     return [...set].sort();
   }, [rows, make, model, variant]);
 
+  const engineOptions = useMemo(() => {
+    if (!make) return [];
+    const set = new Set<string>();
+    for (const r of rows) {
+      if (r[0] !== make) continue;
+      if (model && r[1] !== model) continue;
+      const e = r[11] as string | undefined;
+      if (e) set.add(e);
+    }
+    return [...set].sort();
+  }, [rows, make, model]);
+
   // System families for the current selection — the compliant display labels
   // (Motorsport Downpipe, OPF/GPF Bore Pipe …), never the raw "DELETE"/"DECAT"
   // catalogue strings.
@@ -138,30 +116,28 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
       if (isHiddenRow(r)) return false;
       if (make && r[0] !== make) return false;
       if (model && r[1] !== model) return false;
-      if (code && r[7] !== code) return false;
-      if (body && r[6] !== body) return false;
-      if (material && r[8] !== material) return false;
       if (variant && r[2] !== variant) return false;
       if (years && r[3] !== years) return false;
+      if (engine && (r[11] as string) !== engine) return false;
       if (type && familyOf(r[4]) !== type) return false;
       if (ql) {
         // Search on the compliant family label, not the raw "DELETE/DECAT" string.
-        const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${familyOf(r[4])} ${r[6]} ${r[7]} ${r[8]}`.toLowerCase();
+        const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[11] ?? ""} ${familyOf(r[4])}`.toLowerCase();
         if (!hay.includes(ql)) return false;
       }
       return true;
     });
-  }, [rows, make, model, code, body, material, variant, years, type, q]);
+  }, [rows, make, model, variant, years, engine, type, q]);
 
   // Group filtered rows into one card per car + system family (shared logic).
   const groups = useMemo(() => groupRows(filtered), [filtered]);
 
-  useEffect(() => setLimit(PAGE), [make, model, code, body, material, variant, years, type, q]);
+  useEffect(() => setLimit(PAGE), [make, model, variant, years, engine, type, q]);
   // If an advanced filter is active (e.g. via a deep link), reveal Extras so it
   // isn't hidden on mobile.
   useEffect(() => {
-    if (code || body || material || variant || years) setExtrasOpen(true);
-  }, [code, body, material, variant, years]);
+    if (variant || years || engine) setExtrasOpen(true);
+  }, [variant, years, engine]);
 
   const shown = groups.slice(0, limit);
 
@@ -211,11 +187,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
           onChange={(v) => {
             setMake(v);
             setModel("");
-            setCode("");
-            setBody("");
-            setMaterial("");
             setVariant("");
             setYears("");
+            setEngine("");
             setType("");
           }}
           options={MAKES}
@@ -226,11 +200,9 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
           value={model}
           onChange={(v) => {
             setModel(v);
-            setCode("");
-            setBody("");
-            setMaterial("");
             setVariant("");
             setYears("");
+            setEngine("");
             setType("");
           }}
           options={models}
@@ -254,7 +226,7 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
           aria-expanded={extrasOpen}
           className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted transition hover:border-accent hover:text-foreground lg:hidden"
         >
-          <span>Extras · code, body, material, variant, year</span>
+          <span>Extras · variant, year, engine</span>
           <ChevronDown
             width={16}
             height={16}
@@ -262,29 +234,6 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
           />
         </button>
         <div className={`space-y-3 lg:block ${extrasOpen ? "block" : "hidden"}`}>
-          <Select
-            label="Model Code"
-            value={code}
-            onChange={setCode}
-            options={codeOptions}
-            placeholder={make ? "All model codes" : "Select a make first"}
-            disabled={!make}
-          />
-          <Select
-            label="Body Type"
-            value={body}
-            onChange={setBody}
-            options={bodyOptions}
-            placeholder={make ? "All body types" : "Select a make first"}
-            disabled={!make}
-          />
-          <Select
-            label="Material"
-            value={material}
-            onChange={setMaterial}
-            options={materialOptions}
-            placeholder="All materials"
-          />
           <Select
             label="Variant"
             value={variant}
@@ -304,18 +253,24 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
             placeholder={make ? "All years" : "Select a make first"}
             disabled={!make}
           />
+          <Select
+            label="Engine"
+            value={engine}
+            onChange={setEngine}
+            options={engineOptions}
+            placeholder={make ? "All engines" : "Select a make first"}
+            disabled={!make}
+          />
         </div>
 
-          {(make || model || code || body || material || variant || years || type || q) && (
+          {(make || model || variant || years || engine || type || q) && (
             <button
               onClick={() => {
                 setMake("");
                 setModel("");
-                setCode("");
-                setBody("");
-                setMaterial("");
                 setVariant("");
                 setYears("");
+                setEngine("");
                 setType("");
                 setQ("");
               }}
@@ -333,7 +288,7 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
       <div>
         {/* Popular builds only show when no filter/search is active — once the
             visitor starts narrowing down, get out of the way and show results. */}
-        {!(make || model || code || body || material || variant || years || type || q) &&
+        {!(make || model || variant || years || engine || type || q) &&
           headerSlot}
         <p className="mb-6 text-sm text-muted">
           {loading
@@ -375,6 +330,7 @@ export default function ShopCatalogue({ headerSlot }: { headerSlot?: ReactNode }
                   model={g.model}
                   variant={g.variant}
                   years={g.years}
+                  engine={g.engine}
                   image={vehicleImage(g.make, g.product, g.model, g.variant)}
                   variants={g.variants}
                   hasTips={g.hasTips}

@@ -32,6 +32,7 @@ export default function SystemCard({
   model,
   variant,
   years,
+  engine = "",
   image,
   variants,
   hasTips,
@@ -44,6 +45,7 @@ export default function SystemCard({
   model: string;
   variant: string;
   years: string;
+  engine?: string;
   image: string;
   variants: SystemVariant[];
   hasTips: boolean;
@@ -104,6 +106,17 @@ export default function SystemCard({
           {variant ? ` · ${variant}` : ""}
           {years ? ` · ${years}` : ""}
         </p>
+        {/* Make / engine / year tags from the catalogue. */}
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {[make, engine, years].filter(Boolean).map((t) => (
+            <span
+              key={t}
+              className="rounded-full border border-border bg-background px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-muted"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
           {materials.length > 1 && (
