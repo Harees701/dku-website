@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   title: "Dashcams UK - 4K Car Dashcams",
   description:
-    "A dashcam isn't just a camera, it's evidence. DKU Performance supplies and fits up to 4K dashcams chosen for real-world UK driving conditions. Call 0121 502 4844!",
+    "A dashcam isn't just a camera, it's evidence. DKU Performance supplies and fits up to 4K dashcams chosen for real-world UK driving conditions.",
   path: "/dashcams",
 });
 

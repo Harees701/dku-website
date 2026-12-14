@@ -6,7 +6,7 @@ import Newsletter from "@/components/Newsletter";
 import { pageMeta } from "@/lib/meta";
 
 const description =
-  "Over two decades in the making — from building custom stainless steel exhausts at 19 to becoming one of the UK's leading Japanese sports car importers. This is the story of DKU Performance.";
+  "Over two decades in the making — from building custom stainless steel exhausts at 19 to becoming one of the UK's leading Japanese sports car importers.";
 
 export const metadata = pageMeta({
   title: "Who We Are",

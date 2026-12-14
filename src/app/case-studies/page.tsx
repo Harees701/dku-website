@@ -11,7 +11,7 @@ import { draftCaseStudies } from "@/lib/caseStudyDrafts";
 export const metadata = pageMeta({
   title: "Case Studies — Custom Exhaust Builds",
   description:
-    "Real DKU Performance exhaust builds — the systems we build for BMW M, Audi RS, Mercedes-AMG, Porsche, Ferrari, Lamborghini and more. Each build broken down: the car, the brief, what we built, the result and the price.",
+    "Real DKU Performance exhaust builds — the systems we build for BMW M, Audi RS, Mercedes-AMG, Porsche, Ferrari, Lamborghini and more.",
   keywords: [
     "DKU Performance case studies",
     "custom exhaust builds",
