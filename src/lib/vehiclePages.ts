@@ -707,6 +707,74 @@ const FERRARI_812_SUPERFAST: VehiclePage = {
   },
 };
 
+const FERRARI_ROMA: VehiclePage = {
+  make: "Ferrari",
+  model: "Roma",
+  name: "Ferrari Roma",
+  spec: {
+    variant: "Roma (F169)",
+    years: "2020–present",
+    engine: "3.9L twin-turbo V8 (F154 CD)",
+    power: "620 PS (612 bhp)",
+    torque: "760 Nm (561 lb-ft)",
+    zeroToSixty: "3.4s",
+    drivetrain: "RWD",
+    summary:
+      "The Roma is Ferrari's elegant front-engine V8 GT — but its twin-turbo 3.9 is held back by a factory exhaust tuned for refinement over drama. A DKU system changes the character entirely: a harder, deeper V8 bark with freer flow, whether you go for a sports cat-back, OPF delete or our valve-control system. Every system is hand-built in mandrel-bent stainless and finished to match a car this beautiful.",
+  },
+  generations: [
+    {
+      code: "Roma Spider",
+      years: "2023–present",
+      engine: "3.9L twin-turbo V8 (F154 CD)",
+      power: "620 PS",
+      note: "Soft-top spider variant · same powertrain as coupé",
+    },
+    {
+      code: "Roma (F169)",
+      years: "2020–present",
+      engine: "3.9L twin-turbo V8 (F154 CD)",
+      power: "620 PS",
+      note: "Front-engine GT · 8-speed DCT · OPF-equipped",
+    },
+  ],
+  heroImage: `${SUP}/dku-ferrari-roma-nerodaytona-catback-hd.webp`,
+  gallery: [
+    {
+      src: `${SUP}/dku-ferrari-roma-nerodaytona-catback-hd.webp`,
+      alt: "Ferrari Roma in Nero Daytona with a DKU cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-ferrari-roma-nerodaytona-catback-valvecontrol-hd.webp`,
+      alt: "Ferrari Roma in Nero Daytona with a DKU valve-control cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-ferrari-roma-purple-catback-hd.webp`,
+      alt: "Ferrari Roma in purple with a DKU cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-ferrari-roma-purple-catback-valvecontrol-hd.webp`,
+      alt: "Ferrari Roma in purple with a DKU valve-control cat-back exhaust",
+    },
+  ],
+  seo: {
+    title: "Ferrari Roma Performance Exhaust Systems",
+    description:
+      "Custom Ferrari Roma exhaust systems — cat-backs, valve-control, sports cats, OPF deletes & decats for the Roma coupé & Spider. Hand-built stainless, supplied & fitted. Get a quote today.",
+    keywords: [
+      "Ferrari Roma exhaust",
+      "Ferrari Roma cat-back",
+      "Ferrari Roma valve control exhaust",
+      "Ferrari Roma sports cat",
+      "Ferrari Roma OPF delete",
+      "Ferrari Roma decat",
+      "Ferrari Roma Spider exhaust",
+      "Ferrari Roma performance exhaust",
+      "DKU Performance",
+    ],
+  },
+};
+
 export const vehiclePages: VehiclePage[] = [
   BMW_M3,
   BMW_M2,
@@ -721,6 +789,7 @@ export const vehiclePages: VehiclePage[] = [
   MCLAREN_570S,
   ASTON_VANTAGE,
   FERRARI_812_SUPERFAST,
+  FERRARI_ROMA,
 ];
 
 export function getVehiclePage(
