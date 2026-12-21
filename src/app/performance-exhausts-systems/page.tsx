@@ -11,9 +11,9 @@ import { pageMeta } from "@/lib/meta";
 import { locations } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Custom Build Your Exhaust — Performance Exhausts",
+  title: "Custom Build Your Performance Exhaust",
   description:
-    "Custom stainless steel performance exhaust systems fabricated in-house at DKU Performance — reduced backpressure, more power, a deeper note and a lifetime guarantee on every build. Browse our work by make and model.",
+    "Custom stainless steel exhaust systems fabricated in-house at DKU Performance — less backpressure, more power, a deeper note and a lifetime guarantee.",
   keywords: [
     "performance exhaust systems",
     "custom exhaust",

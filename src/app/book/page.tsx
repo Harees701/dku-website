@@ -5,9 +5,9 @@ import { locations } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Book a Free Consultation — Walsall & Cardiff",
+  title: "Book a Free Consultation — Walsall, Cardiff",
   description:
-    "Book a free consultation with DKU Performance — on-site at our Walsall or Cardiff workshop (1 hour) or a 30-minute phone call. Honest advice on your build, no obligation. Open Mon–Sat.",
+    "Book a free DKU Performance consultation — on-site at our Walsall or Cardiff workshop (1 hour) or a 30-minute call. Honest advice on your build, no obligation.",
   keywords: [
     "book exhaust consultation",
     "performance exhaust quote",

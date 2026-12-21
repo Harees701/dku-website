@@ -6,10 +6,10 @@ import Newsletter from "@/components/Newsletter";
 import { pageMeta } from "@/lib/meta";
 
 const description =
-  "Over two decades in the making — from building custom stainless steel exhausts at 19 to becoming one of the UK's leading Japanese sports car importers. This is the story of DKU Performance.";
+  "Over two decades in the making — from building custom stainless exhausts at 19 to becoming a leading UK Japanese sports car importer. The DKU Performance story.";
 
 export const metadata = pageMeta({
-  title: "Who We Are",
+  title: "Who We Are — Custom Exhaust Specialists",
   description,
   path: "/about",
 });

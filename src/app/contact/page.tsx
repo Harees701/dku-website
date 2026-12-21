@@ -8,10 +8,10 @@ import { locations, hours, site } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 const description =
-  "Get in touch with DKU Performance in Walsall or Cardiff for custom exhausts, ECU remapping, DPF cleaning and vehicle security. Request a personalised quote or book your car in today.";
+  "Get in touch with DKU Performance in Walsall or Cardiff for custom exhausts, ECU remapping, DPF cleaning and vehicle security. Request a quote or book in today.";
 
 export const metadata = pageMeta({
-  title: "Contact Us",
+  title: "Contact Us — Walsall & Cardiff",
   description,
   path: "/contact",
 });
