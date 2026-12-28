@@ -9,12 +9,49 @@ import CookieConsent from "@/components/CookieConsent";
 import { locations, site } from "@/lib/site";
 import { branches } from "@/lib/branches";
 
+// Company-level entities that tie the whole site together: an Organization (the
+// brand) and a WebSite (the domain), both referenced by stable @ids so the
+// per-branch AutoRepair listings can point back to a single parent brand. This
+// gives Google one unambiguous entity for DKU Performance across every page.
+const orgId = `${site.url}/#organization`;
+const websiteNodes = [
+  {
+    "@type": "Organization",
+    "@id": orgId,
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/images/ui/dku-bee-logo.png`,
+    image: `${site.url}${site.ogImage}`,
+    description: site.description,
+    email: site.email,
+    sameAs: Object.values(site.socials),
+    contactPoint: locations.map((l) => ({
+      "@type": "ContactPoint",
+      telephone: l.phone,
+      contactType: "customer service",
+      areaServed: "GB",
+      availableLanguage: "English",
+    })),
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    inLanguage: "en-GB",
+    publisher: { "@id": orgId },
+  },
+];
+
 // One clean LocalBusiness/AutoRepair entry per branch — consistent NAP + hours
 // + service area + (where it's a branch's own listing) its real Google rating,
 // so Google has unambiguous local trust signals for each shop.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": locations.map((l) => {
+  "@graph": [
+    ...websiteNodes,
+    ...locations.map((l) => {
     const b = branches.find((x) => x.locationKey === l.key);
     const node: Record<string, unknown> = {
       "@type": "AutoRepair",
@@ -47,6 +84,7 @@ const jsonLd = {
         },
       ],
       sameAs: Object.values(site.socials),
+      parentOrganization: { "@id": orgId },
     };
     // Only attach a rating where it's genuinely this branch's own Google listing.
     if (b?.ratingIsBranchSpecific) {
@@ -56,8 +94,9 @@ const jsonLd = {
         reviewCount: b.reviewCount,
       };
     }
-    return node;
-  }),
+      return node;
+    }),
+  ],
 };
 
 // area-normal (the live site's licensed font) isn't on Google Fonts; Figtree is
@@ -87,14 +126,17 @@ export const metadata: Metadata = {
   keywords: [
     "performance exhaust",
     "custom exhaust",
-    "ECU remapping",
-    "car tuning",
-    "DPF cleaning",
-    "Autowatch Ghost",
-    "vehicle security",
+    "stainless steel exhaust",
+    "titanium exhaust",
+    "cat-back exhaust",
+    "turbo-back exhaust",
+    "valved exhaust",
+    "downpipe",
+    "sports cat",
+    "decat",
+    "exhaust fitting",
     "Walsall",
     "Cardiff",
-    "chip tuning",
   ],
   openGraph: {
     title: site.metaTitle,
