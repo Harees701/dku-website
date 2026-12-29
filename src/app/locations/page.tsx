@@ -8,9 +8,9 @@ import { locations, hours, site } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Our Locations — Walsall HQ & Cardiff Workshop",
+  title: "Locations — Walsall HQ & Cardiff Workshop",
   description:
-    "Find DKU Performance — our Midlands HQ in Walsall (two minutes from the M6) and our Cardiff branch in South Wales. Custom exhausts, ECU remapping, carbon cleaning and vehicle security at both.",
+    "Find DKU Performance — our Midlands HQ in Walsall (two minutes from the M6) and our Cardiff branch in South Wales. Exhausts, remapping and security at both.",
   keywords: [
     "DKU Performance Walsall",
     "DKU Performance Cardiff",

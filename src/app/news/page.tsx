@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   title: "News, Guides & Build Features",
   description:
-    "Tuning guides, build features & honest advice from the DKU Performance workshop — exhausts, ECU remapping, DPF cleaning & vehicle security tips for BMW, Audi, VW & more.",
+    "Tuning guides, build features & honest advice from the DKU Performance workshop — exhausts, ECU remapping, DPF cleaning & security tips for BMW, Audi & VW.",
   keywords: [
     "car tuning blog",
     "exhaust guide",

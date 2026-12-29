@@ -9,9 +9,9 @@ import Newsletter from "@/components/Newsletter";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Performance Exhaust Shop — Browse by Make & Model",
+  title: "Performance Exhaust Shop — By Make & Model",
   description:
-    "Browse DKU Performance's full exhaust catalogue by make and model — cat-backs, downpipes, decats, sports cats and valved systems, supplied or professionally fitted at our Walsall & Cardiff workshops.",
+    "Browse the DKU Performance exhaust catalogue by make and model — cat-backs, downpipes, decats, sports cats and valved systems, supplied or fitted.",
   keywords: [
     "performance exhaust shop",
     "custom exhaust by make model",
