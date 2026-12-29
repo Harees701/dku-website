@@ -14,6 +14,11 @@ import { branches } from "@/lib/branches";
 // per-branch AutoRepair listings can point back to a single parent brand. This
 // gives Google one unambiguous entity for DKU Performance across every page.
 const orgId = `${site.url}/#organization`;
+// The brand's headline Google rating (the company-wide Google Business Profile
+// figure, carried by the branch that owns the real listing). Attaching it to the
+// Organization makes DKU Performance itself eligible for star rich results, not
+// just the individual workshop listings.
+const companyRated = branches.find((b) => b.ratingIsBranchSpecific);
 const websiteNodes = [
   {
     "@type": "Organization",
@@ -32,6 +37,15 @@ const websiteNodes = [
       areaServed: "GB",
       availableLanguage: "English",
     })),
+    ...(companyRated
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: companyRated.rating.toFixed(1),
+            reviewCount: companyRated.reviewCount,
+          },
+        }
+      : {}),
   },
   {
     "@type": "WebSite",
