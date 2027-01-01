@@ -707,6 +707,73 @@ const FERRARI_812_SUPERFAST: VehiclePage = {
   },
 };
 
+const ASTON_DBX: VehiclePage = {
+  make: "Aston Martin",
+  model: "DBX",
+  name: "Aston Martin DBX",
+  spec: {
+    variant: "DBX707",
+    years: "2022–present",
+    engine: "4.0L twin-turbo V8 (AMG)",
+    power: "707 PS (697 bhp)",
+    torque: "900 Nm (664 lb-ft)",
+    zeroToSixty: "3.3s",
+    drivetrain: "AWD",
+    summary:
+      "The DBX707 is the world's most powerful luxury SUV — 707 PS from a hand-finished AMG twin-turbo V8, and a chassis that shouldn't work this well at two tonnes. The factory exhaust keeps it reined in. A DKU valve-control cat-back or sports system lets it bark on demand, frees the flow and gives it a finish to match the badge — hand-built in mandrel-bent stainless and fitted at our workshops.",
+  },
+  generations: [
+    {
+      code: "DBX707",
+      years: "2022–present",
+      engine: "4.0L twin-turbo V8 (AMG)",
+      power: "707 PS",
+      note: "World's most powerful luxury SUV · AWD · 9-speed auto",
+    },
+    {
+      code: "DBX V8",
+      years: "2020–present",
+      engine: "4.0L twin-turbo V8 (AMG)",
+      power: "550 PS",
+      note: "Standard DBX · AWD · 9-speed torque-converter",
+    },
+  ],
+  heroImage: `${SUP}/dku-astonmartin-dbx-britishracinggreen-catback-hd.webp`,
+  gallery: [
+    {
+      src: `${SUP}/dku-astonmartin-dbx-britishracinggreen-catback-hd.webp`,
+      alt: "Aston Martin DBX in British Racing Green with a DKU cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-astonmartin-dbx-britishracinggreen-catback-valvecontrol-hd.webp`,
+      alt: "Aston Martin DBX in British Racing Green with a DKU valve-control cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-astonmartin-dbx-emerald-catback-hd.webp`,
+      alt: "Aston Martin DBX in emerald with a DKU cat-back exhaust",
+    },
+    {
+      src: `${SUP}/dku-astonmartin-dbx-emerald-catback-valvecontrol-hd.webp`,
+      alt: "Aston Martin DBX in emerald with a DKU valve-control cat-back exhaust",
+    },
+  ],
+  seo: {
+    title: "Aston Martin DBX Performance Exhaust Systems",
+    description:
+      "Custom Aston Martin DBX exhaust systems — valve-control cat-backs, sports cats, decats & back-box deletes for the DBX V8 and DBX707. Hand-built stainless, supplied & fitted. Get a quote today.",
+    keywords: [
+      "Aston Martin DBX exhaust",
+      "DBX707 exhaust",
+      "DBX exhaust system",
+      "Aston Martin DBX cat-back",
+      "DBX valve control exhaust",
+      "Aston Martin DBX sports cat",
+      "Aston Martin DBX decat",
+      "DKU Performance",
+    ],
+  },
+};
+
 export const vehiclePages: VehiclePage[] = [
   BMW_M3,
   BMW_M2,
@@ -720,6 +787,7 @@ export const vehiclePages: VehiclePage[] = [
   MCLAREN_720S,
   MCLAREN_570S,
   ASTON_VANTAGE,
+  ASTON_DBX,
   FERRARI_812_SUPERFAST,
 ];
 
